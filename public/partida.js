@@ -507,6 +507,7 @@ function renderGame(room) {
   const isHost = room.host;
   el('game').hidden = false;
   const showMap = (isHost || room.teams.some(team=>team.mine)) && ['moving', 'reverting', 'result_move'].includes(phase);
+  if (window.triviaScreenPrepare) window.triviaScreenPrepare(room);
   const focused = isHost && !showMap && Boolean(question);
   if(!showMap)resetBoardCamera();
   if (isHost) el('game-map').hidden = !showMap;
@@ -665,6 +666,7 @@ function renderGame(room) {
     if (!el('game-board').children.length) makeBoard(game);
     drawTeams(game, room.teams);
   } else if (!isHost) updatePhoneMap(room, true);
+  if (window.triviaScreenFit) window.triviaScreenFit();
 }
 
 function sendGameAction(action, option) {
@@ -759,3 +761,7 @@ function zoomBoardMovement(game,tiles,stage,{from,to,delay}) {
   frames.push({transform:focus(to),offset:(total-450)/total},{transform:'translate(0px,0px) scale(1)',offset:1});
   boardCameraAnimation=camera.animate(frames,{duration:total,easing:'linear',fill:'none'});
 }
+
+window.addEventListener('trivia:tv-resize', () => {
+  if (typeof room !== 'undefined' && room?.game) { shownVersion = null; renderGame(room); }
+});

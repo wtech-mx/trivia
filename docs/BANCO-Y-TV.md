@@ -48,3 +48,11 @@ Si la TV conserva la versión vieja, recarga la página o cierra el navegador de
 ## Pruebas
 
 `php tests/editor-access.php` verifica la protección, la edición remota y el límite de intentos, revirtiendo sus preguntas temporales al terminar. Ejecutar en desarrollo con la base exclusiva del juego.
+
+## Ajuste automático de la pantalla principal
+
+En pantallas de anfitrión con al menos 900 píxeles de ancho, el juego adapta el tamaño de la pregunta, los mensajes, la respuesta correcta y las pistas a la altura útil. Al cambiar de fase vuelve al inicio de la pantalla. El tablero reserva espacio para los equipos y los resultados antes de medir la animación de las fichas. El desplazamiento manual queda como respaldo para contenido excepcional.
+
+Los iconos del menú, categorías, tablero, dado, fichas y avisos usan SVG locales: no dependen de los emojis o fuentes instalados en la televisión. Las letras y los números de las casillas conservan sus etiquetas.
+
+Después de desplegar, recarga el navegador de la TV para cargar partida.js versión 43, iconos.js y tv-layout.js. No hay cambios en MySQL ni en los datos de preguntas para esta actualización.
