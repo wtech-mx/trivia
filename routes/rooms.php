@@ -7,6 +7,7 @@ const TRIVIA_TOKENS = ['nova', 'volt', 'luna', 'pixel', 'cometa', 'prisma', 'orb
 const TRIVIA_CATEGORIES = ['Historia', 'Química', 'Matemáticas', 'Español', 'Música', 'Películas', 'Geografía', 'Ingenio', 'Deportes', '+18'];
 const TRIVIA_LEVELS = ['Fácil', 'Medio', 'Difícil'];
 
+require __DIR__.'/database.php';
 require __DIR__.'/game.php';
 require __DIR__.'/ranking.php';
 require __DIR__.'/participation.php';
@@ -59,6 +60,16 @@ function triviaRoomFile(string $code): string
 
 function triviaWriteRoom(string $file, array $room): void
 {
+    if (triviaDatabaseEnabled()) {
+        if (basename(dirname($file)) === 'trivia-rooms') {
+            triviaDbSaveRoom($room);
+            return;
+        }
+        if (basename(dirname($file)) === 'trivia-editor') {
+            triviaDbSaveCatalog($room);
+            return;
+        }
+    }
     $temp = tempnam(dirname($file), '.room-');
     if ($temp === false) {
         throw new RuntimeException('No se pudo preparar el archivo de la sala.');
@@ -77,6 +88,7 @@ function triviaWriteRoom(string $file, array $room): void
 
 function triviaWithRoom(string $code, int $mode, callable $operation)
 {
+    if (triviaDatabaseEnabled()) return triviaDbWithRoom($code, $operation);
     $file = triviaRoomFile($code);
     if (!is_file($file)) {
         abort(404, 'No encontramos esa sala.');
@@ -115,6 +127,17 @@ Route::post('/salas', static function (Request $request) {
         ? (int) ($data['layoutSeed'] ?? random_int(1, 2147483647))
         : null;
     abort_if($difficulty === 'Fácil' && in_array('+18', $data['categories'], true), 422, '+18 no está disponible en Fácil.');
+    if (triviaDatabaseEnabled()) {
+        $room = triviaDbCreateRoom([
+            'capacity' => (int) $data['capacity'], 'minutes' => (int) $data['minutes'],
+            'categories' => $data['categories'], 'difficulty' => $difficulty, 'layoutSeed' => $layoutSeed,
+            'host' => bin2hex(random_bytes(32)), 'participation' => $data['participation'] ?? 'classic',
+            'members' => [], 'teams' => [], 'started' => false,
+            'practiceMaze' => isset($data['practice']), 'practiceDuel' => $data['practice'] ?? null,
+            'practiceRunnerMode' => $data['runnerMode'] ?? 'race',
+        ]);
+        return response()->json(['code' => $room['code'], 'hostKey' => $room['host']], 201);
+    }
     // Exclusive creation reserves a code atomically even when two hosts create rooms at once.
     do {
         $code = strtoupper(bin2hex(random_bytes(4)));

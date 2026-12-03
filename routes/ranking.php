@@ -11,6 +11,9 @@ Route::get('/ranking', static function (Request $request) {
     $end = $start->modify('first day of next month');
     $ranking = [];
 
+    if (triviaDatabaseEnabled()) {
+        $ranking = triviaDbRanking($start->getTimestamp() * 1000, $end->getTimestamp() * 1000);
+    } else {
     foreach (glob(storage_path('app/trivia-rooms/*.php')) ?: [] as $file) {
         $code = pathinfo($file, PATHINFO_FILENAME);
         if (!preg_match('/^[A-F0-9]{8}$/D', $code)) {
@@ -40,6 +43,7 @@ Route::get('/ranking', static function (Request $request) {
             $ranking[$key] ??= ['name' => $display, 'wins' => 0];
             $ranking[$key]['wins']++;
         }
+    }
     }
     usort($ranking, static fn (array $a, array $b): int => ($b['wins'] <=> $a['wins']) ?: strcasecmp($a['name'], $b['name']));
 

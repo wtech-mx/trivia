@@ -1,5 +1,10 @@
 # Trivia Rift
 
+## Almacenamiento MySQL y despliegue
+
+El juego admite MySQL para preguntas, partidas, ranking e historial de rotación. Consulta [la guía de instalación en cPanel](docs/MYSQL-CPANEL.md). El modo se configura con TRIVIA_STORAGE en el archivo privado .env. Las instrucciones de archivos más abajo describen el modo anterior, disponible como respaldo durante la migración.
+
+
 ## Ver la pantalla ahora
 
 En Laragon, abre `http://localhost/TriviaRift/public/`. Pulsa **Preparar partida** para generar una sala y una invitación.

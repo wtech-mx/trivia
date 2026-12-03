@@ -195,6 +195,12 @@ Route::post('/banco/importar', static function (Request $request) {
                     }
                 }
             }
+            if (triviaDatabaseEnabled()) {
+                $existing = [];
+                foreach (\Illuminate\Support\Facades\DB::table('trivia_questions')->get(['category', 'prompt']) as $item) {
+                    $existing[$item->category.'|'.triviaImportKey($item->prompt)] = true;
+                }
+            }
             foreach ($catalog as $item) {
                 $existing[$item['category'].'|'.triviaImportKey($item['prompt'])] = true;
             }

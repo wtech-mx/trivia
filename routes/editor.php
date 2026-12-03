@@ -21,6 +21,7 @@ function triviaCatalogFile(): string
 
 function triviaReadCatalog(): array
 {
+    if (triviaDatabaseEnabled()) return triviaDbCatalog();
     $file = triviaCatalogFile();
     if (!is_file($file)) {
         return [];
@@ -31,6 +32,7 @@ function triviaReadCatalog(): array
 
 function triviaCatalogSnapshot(): array
 {
+    if (triviaDatabaseEnabled()) return triviaDbCatalog();
     $file = triviaCatalogFile();
     if (!is_file($file)) {
         return [];
@@ -51,6 +53,12 @@ function triviaCatalogSnapshot(): array
 
 function triviaEditCatalog(callable $operation)
 {
+    if (triviaDatabaseEnabled()) {
+        return \Illuminate\Support\Facades\DB::transaction(static function () use ($operation) {
+            triviaDbLock('catalog');
+            return $operation(triviaDbCatalog(), triviaCatalogFile());
+        });
+    }
     $file = triviaCatalogFile();
     $dir = dirname($file);
     if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
@@ -220,6 +228,7 @@ Route::get('/banco/datos', static function (Request $request) {
     $counts = array_map(static fn (string $category): int => count($base[$category])
         + count($starter['Fácil'][$category] ?? []) + count($starter['Difícil'][$category] ?? []),
         array_combine(TRIVIA_CATEGORIES, TRIVIA_CATEGORIES));
+    if (triviaDatabaseEnabled()) $counts = triviaDbBaseCounts();
     return response()->json([
         'categories' => TRIVIA_CATEGORIES,
         'levels' => TRIVIA_LEVELS,

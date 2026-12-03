@@ -2,3 +2,13 @@
 .env
 /storage/framework/views/*
 !/storage/framework/views/.gitignore
+
+# Runtime data lives in MySQL after migration; preserve legacy files on disk.
+/storage/app/trivia-rooms/
+/storage/app/trivia-question-rotation/
+/storage/logs/*
+!/storage/logs/.gitignore
+/bootstrap/cache/*.php
+/database/exports/
+.env.*
+!.env.example

@@ -36,6 +36,7 @@ function triviaNextQuestionId(array $allIds,array $usedIds,array &$rotation): st
 
 function triviaQuestionChoice(string $category,array $allIds,array $usedIds,?string $directory=null): string
 {
+    if ($directory === null && triviaDatabaseEnabled()) return triviaDbQuestionChoice($category, $allIds, $usedIds);
     $directory??=storage_path('app/trivia-question-rotation');
     if(!is_dir($directory)&&!@mkdir($directory,0775,true)&&!is_dir($directory))throw new RuntimeException('No se pudo preparar la rotación de preguntas.');
     $file=$directory.'/'.hash('sha256',$category).'.php';

@@ -305,6 +305,7 @@ function triviaMystery(array &$game, string $team, string $name, string $effect,
 
 function triviaQuestionPool(string $category,string $difficulty='Todos'): array
 {
+    if (triviaDatabaseEnabled()) return triviaDbPool($category, $difficulty);
     $bank = require __DIR__.'/questions.php';
     $starter = require __DIR__.'/preguntas-niveles.php';
     $pool = [];
