@@ -1,0 +1,21 @@
+.minigame-briefing{padding:clamp(20px,4vw,36px);border:1px solid #b997eb;border-radius:22px;background:radial-gradient(ellipse at 100% 0,#633b8b55,transparent 70%),#21192f;box-shadow:0 14px 48px #08051250;color:#f7f3ff;text-align:left}
+.briefing-eyebrow{font:800 13px var(--mono,monospace);letter-spacing:.18em;color:#d9ff87;margin:0 0 12px}
+.minigame-briefing h3{font-size:clamp(27px,5vw,43px);line-height:1.12;margin:0 0 22px;letter-spacing:-.04em}
+.minigame-briefing ol{margin:0;padding-left:25px;display:grid;gap:16px}
+.minigame-briefing li{padding-left:5px;font-size:clamp(15px,2.5vw,20px);line-height:1.55}
+.minigame-briefing li::marker{font-weight:900;color:#d8ff85}
+.briefing-roster{display:grid;gap:8px;margin:22px 0 16px}
+.briefing-roster:empty{display:none}
+.briefing-roster p{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:0;padding:12px;border:1px solid #76558e;border-radius:12px;background:#16101e;overflow-wrap:anywhere}
+.briefing-roster strong{min-width:0}.briefing-roster span{font-size:13px;text-align:right;flex-shrink:0;color:#c4b4d9}
+.briefing-roster .is-ready{border-color:#b7e76c}.briefing-roster .is-ready span{color:#d4ff89}
+.briefing-ready{width:100%;margin-top:22px;min-height:54px}
+.briefing-ready:disabled{opacity:.7;cursor:default}
+.briefing-status{color:#c7b9da;font-size:14px;line-height:1.5;margin:12px 0 0}
+.briefing-backdrop{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;background:#100b20ed;overflow:auto;overscroll-behavior:contain}
+.briefing-backdrop .minigame-briefing{width:min(100%,760px);max-height:calc(100dvh - 36px);overflow:auto}
+.briefing-backdrop .secondary{margin-top:12px;width:100%;min-height:44px}
+#duel-briefing{margin:14px 0}
+@media(max-width:480px){.briefing-roster p{align-items:flex-start;flex-direction:column;gap:5px}.briefing-roster span{text-align:left}.minigame-briefing{padding:20px}}
+
+.briefing-backdrop .secondary{background:#30233f;border:1px solid #8d6daf;border-radius:10px;color:#eee4ff;cursor:pointer}

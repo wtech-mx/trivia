@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100e18">
+<title>Trivia Rift · Configura tu partida</title>
+<link rel="stylesheet" href="juego.css?v=9">
+<script defer src="fondo.js"></script>
+<script defer src="sonido.js"></script>
+<script defer src="pantalla.js"></script>
+<script defer src="tablero.js?v=6"></script>
+<script defer src="juego.js?v=15"></script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark" aria-hidden="true">✦</span> TRIVIA<span>RIFT</span></div>
+  <div class="menu-controls">
+    <button type="button" id="fullscreen-button" class="sound" aria-pressed="false"><span aria-hidden="true">⛶</span> <span id="fullscreen-label">Pantalla completa</span></button>
+    <a href="laboratorio" class="sound menu-editor">Laboratorio</a>
+    <a href="banco" class="sound menu-editor">Banco de preguntas</a>
+    <button type="button" id="open-ranking" class="sound">🏆 Ranking mensual</button>
+    <button type="button" id="sound" class="sound" aria-pressed="true"><span aria-hidden="true">♪</span> <span id="sound-label">Sonido listo</span></button>
+  </div>
+</header>
+<p class="fullscreen-status hint" id="fullscreen-status" role="status" hidden></p>
+<main class="layout">
+  <section class="arena" aria-labelledby="arena-title">
+    <div class="arena-copy"><p class="eyebrow">TRIVIA POR EQUIPOS</p><h1 id="arena-title">Conquista<br>el <em>tablero.</em></h1></div>
+    <div class="scene" aria-hidden="true">
+      <div class="grid" id="board"></div>
+      <span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">✧</span>
+    </div>
+    <div class="die" id="die" aria-hidden="true"><div class="die-face"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <footer class="arena-foot"><span><i></i> <span id="board-size" aria-live="polite"></span></span><button id="roll" type="button">Probar dado <span aria-hidden="true">↗</span></button></footer>
+    <span id="roll-result" class="sr-only" role="status"></span>
+  </section>
+  <section class="setup" aria-labelledby="setup-title">
+    <div class="setup-title"><div><p class="eyebrow">SALA DE JUEGO</p><h2 id="setup-title">Nueva partida</h2></div><div class="setup-icon" aria-hidden="true">⚙</div></div>
+    <form id="setup">
+      <fieldset><legend>Equipos</legend><div class="stepper">
+        <button type="button" id="less" aria-label="Quitar un equipo">−</button>
+        <div><output id="team-count" aria-live="polite">2</output> <span>equipos</span></div>
+        <button type="button" id="more" aria-label="Agregar un equipo">+</button>
+      </div></fieldset>
+      <fieldset><legend>Participación</legend>
+        <div class="durations">
+          <label><input type="radio" name="participation" value="classic" checked><span>Clásico</span></label>
+          <label><input type="radio" name="participation" value="captain"><span>Equipo con capitán</span></label>
+        </div>
+        <p class="hint">Clásico: un teléfono por equipo. Con capitán: los compañeros votan desde sus teléfonos y el capitán decide.</p>
+      </fieldset>
+      <fieldset><legend>Duración de la partida</legend>
+        <div class="durations">
+          <label><input type="radio" name="duration" value="15"><span>15 min</span></label>
+          <label><input type="radio" name="duration" value="25" checked><span>25 min</span></label>
+          <label><input type="radio" name="duration" value="40"><span>40 min</span></label>
+          <label><input type="radio" name="duration" value="custom"><span>Otra</span></label>
+        </div>
+        <label class="custom" id="custom" hidden>Minutos <input id="minutes" type="number" min="5" max="180" value="30" required disabled></label>
+      </fieldset>
+      <fieldset><legend>Dificultad</legend><div class="durations">
+        <label><input type="radio" name="difficulty" value="Todos" checked><span>Mezclada</span></label>
+        <label><input type="radio" name="difficulty" value="Fácil"><span>Fácil</span></label>
+        <label><input type="radio" name="difficulty" value="Medio"><span>Medio</span></label>
+        <label><input type="radio" name="difficulty" value="Difícil"><span>Difícil</span></label>
+      </div></fieldset>
+      <fieldset><legend>Forma del tablero</legend>
+        <div class="durations">
+          <label><input type="radio" name="layout" value="classic" checked><span>Clásico</span></label>
+          <label><input type="radio" name="layout" value="random"><span>Al azar</span></label>
+        </div>
+        <p class="hint"><button class="sound" id="shuffle-board" type="button" hidden>Sortear otra forma</button></p>
+      </fieldset>
+      <fieldset class="category-section">
+        <legend>Categorías</legend><button id="toggle-all" class="text-button" type="button">Quitar todas</button>
+        <div id="categories" class="categories"></div>
+        <p class="hint" id="category-hint" aria-live="polite"></p>
+      </fieldset>
+      <button class="start" id="start" type="submit"><span aria-hidden="true">▶</span> Preparar partida <span class="arrow" aria-hidden="true">→</span></button>
+      <p id="setup-status" class="hint" role="status" hidden></p>
+    </form>
+  </section>
+</main>
+<dialog id="ranking" aria-labelledby="ranking-title">
+  <h2 id="ranking-title">Ranking mensual</h2>
+  <label class="ranking-month">Mes <input type="month" id="ranking-month"></label>
+  <p id="ranking-status" class="hint" role="status"></p>
+  <ol id="ranking-teams" class="ranking-teams"></ol>
+  <form method="dialog"><button class="start" autofocus>Cerrar ranking</button></form>
+</dialog>
+</body>
+</html>

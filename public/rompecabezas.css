@@ -1,0 +1,8 @@
+.jigsaw-grid{display:grid;grid-template-columns:repeat(var(--jigsaw-size),minmax(0,1fr));gap:4px;width:min(100%,460px);margin:12px auto}
+.jigsaw-grid button{position:relative;aspect-ratio:5/3;padding:0;border:0;border-radius:5px;background-color:#251a36;background-size:calc(100% * var(--jigsaw-size)) calc(100% * var(--jigsaw-size));cursor:pointer;touch-action:manipulation}
+.jigsaw-grid button.jigsaw-correct{box-shadow:inset 0 0 0 2px #baf478}
+.jigsaw-grid button[aria-pressed="true"],.jigsaw-grid button:focus-visible{z-index:1;outline:3px solid #e4bdff;outline-offset:1px}
+.jigsaw-grid button:disabled{cursor:default}
+.jigsaw-reference{width:min(100%,460px);margin:0 auto;color:#dfc7ff}
+.jigsaw-reference summary{cursor:pointer;width:fit-content;padding:5px 0}
+.jigsaw-reference img{display:block;width:min(100%,240px);border-radius:8px}

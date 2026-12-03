@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100e18">
+  <title>Laboratorio · Trivia Rift</title>
+  <link rel="stylesheet" href="juego.css?v=9">
+  <link rel="stylesheet" href="partida.css?v=21">
+  <link rel="stylesheet" href="laboratorio.css?v=2">
+  <link rel="stylesheet" href="sopa.css?v=1">
+  <script defer src="sopa.js?v=1"></script>
+  <link rel="stylesheet" href="rompecabezas.css?v=1">
+  <script defer src="rompecabezas.js?v=1"></script>
+  <link rel="stylesheet" href="ahorcado.css?v=1">
+  <script defer src="ahorcado.js?v=1"></script>
+  <link rel="stylesheet" href="planeta.css?v=1">
+  <script defer src="planeta.js?v=1"></script>
+  <link rel="stylesheet" href="simon.css?v=2">
+  <script defer src="minijuegos-audio.js?v=2"></script>
+  <script defer src="simon.js?v=7"></script>
+  <link rel="stylesheet" href="cuerda.css?v=1">
+  <script defer src="cuerda.js?v=2"></script>
+  <link rel="stylesheet" href="laberinto.css?v=5">
+<script defer src="laberinto.js?v=10"></script>
+<link rel="stylesheet" href="carrera.css?v=4">
+<script type="module" src="carrera-3d.js?v=2"></script>
+<script defer src="carrera.js?v=7"></script>
+<link rel="stylesheet" href="minijuegos-instrucciones.css?v=2">
+<script defer src="minijuegos-instrucciones.js?v=1"></script>
+<script defer src="duelo.js?v=16"></script>
+  <script defer src="laboratorio.js?v=18"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">✦</span> TRIVIA<span>RIFT</span></div>
+    <a href="./" class="sound">Volver al menú</a>
+  </header>
+  <main class="laboratorio">
+    <section class="laboratorio-panel">
+      <p class="eyebrow">CASILLAS DE PRUEBA</p>
+      <h1>Laboratorio</h1>
+      <h2>Casilla de duelo</h2>
+      <button id="lab-open-duel" type="button" class="sound" aria-expanded="false" aria-controls="lab-duel-picker">Probar casilla de duelo</button>
+      <div id="lab-duel-picker" class="laboratorio-picker" hidden>
+        <label for="lab-duel-game">Elige un minijuego</label>
+        <select id="lab-duel-game">
+          <option value="">Selecciona un minijuego</option>
+          <option value="carrera">Carrera al Revés · Dos modos</option>
+          <option value="laberinto">Escape del Rift · Laberinto</option>
+          <option value="cuerda">Salta la cuerda</option>
+          <option value="simon">Simón</option>
+          <option value="planeta">Estalla el planeta</option>
+          <option value="ahorcado">Ahorcado</option>
+          <option value="rompecabezas">Rompecabezas</option>
+          <option value="sopa">Sopa de letras</option>
+          <option value="diferencias">Encuentra las diferencias</option>
+        </select>
+      </div>
+      <section class="laboratorio-game" data-duel-game="carrera" hidden>
+        <h3>Carrera al Revés</h3><p id="lab-runner-description">Gana quien llegue primero. Chocar te frena. ¡Todos los controles están invertidos!</p>
+        <label for="lab-runner-mode">Modo de carrera</label><select id="lab-runner-mode"><option value="race">A la meta</option><option value="rift">El Rift te persigue</option></select><p class="hint">En persecución la cámara sigue avanzando. Los choques te dejan atrás; si la ola te alcanza, pierdes.</p>
+        <label for="lab-runner-level">Dificultad de la carrera</label><select id="lab-runner-level"><option>Fácil</option><option selected>Medio</option><option>Difícil</option></select>
+        <button type="button" class="sound" id="lab-runner-two">Probar carrera con 2 equipos · QR</button>
+        <button type="button" class="sound" id="lab-runner-start">Prueba individual</button>
+        <p class="hint" id="lab-runner-feedback" role="status"></p><div id="lab-runner-board"></div>
+      </section>
+      <section class="laboratorio-game" data-duel-game="laberinto" hidden>
+        <h3>Escape del Rift</h3><p>Llega al portal en 40 segundos. Usa los cuatro botones o las flechas del teclado. Cada prueba genera un laberinto diferente.</p>
+        <label for="lab-maze-level">Dificultad del laberinto</label>
+        <select id="lab-maze-level"><option value="Fácil">Fácil · 5 × 5</option><option value="Medio" selected>Medio · 9 × 9</option><option value="Difícil">Difícil · 11 × 11</option></select>
+        <button type="button" id="lab-maze-two" class="sound">Probar con 2 equipos · Crear sala QR</button><p class="hint">Dos teléfonos, un duelo directo con botones y sabotajes. Esta prueba no cuenta para el ranking.</p>
+        <button type="button" id="lab-maze-start" class="sound">Iniciar laberinto</button>
+        <p id="lab-maze-clock" class="game-clock"></p><div id="lab-maze-board"></div><p id="lab-maze-feedback" role="status" class="hint"></p>
+      </section>
+      <section class="laboratorio-game" data-duel-game="diferencias" aria-labelledby="lab-differences-title" hidden>
+        <h3 id="lab-differences-title">Encuentra las diferencias</h3>
+        <p>Encuentra las cinco diferencias en 30 segundos. Puedes tocar cualquiera de las dos imágenes.</p>
+        <div class="laboratorio-controls">
+          <button id="lab-start" type="button" class="sound">Iniciar prueba</button>
+          <button id="lab-retry" type="button" class="sound" hidden>Repetir escena</button>
+          <div id="lab-stats" hidden>
+            <span id="lab-count"></span>
+            <span id="lab-clock"></span>
+          </div>
+        </div>
+        <p id="lab-feedback" class="duel-feedback" role="status"></p>
+        <div id="lab-images" class="duel-images" hidden></div>
+      </section>
+      <section class="laboratorio-game" data-duel-game="sopa" aria-labelledby="lab-words-title" hidden>
+        <h3 id="lab-words-title">Sopa de letras</h3>
+        <p>Encuentra las cinco palabras en 45 segundos. Toca la primera y la última letra. Las palabras pueden ir en cualquier dirección.</p>
+        <div class="laboratorio-controls">
+          <button type="button" id="lab-word-start" class="sound">Iniciar prueba</button>
+          <span id="lab-word-count"></span>
+          <span id="lab-word-clock"></span>
+        </div>
+        <p id="lab-word-feedback" class="duel-feedback" role="status"></p>
+        <div id="lab-word-board"></div>
+      </section>
+      <section class="laboratorio-game" data-duel-game="rompecabezas" aria-labelledby="lab-jigsaw-title" hidden>
+        <h3 id="lab-jigsaw-title">Rompecabezas</h3>
+        <p>Arma la imagen en 45 segundos. Toca dos piezas para intercambiarlas.</p>
+        <div class="laboratorio-controls">
+          <button type="button" id="lab-jigsaw-start" class="sound">Iniciar prueba</button>
+          <span id="lab-jigsaw-count"></span>
+          <span id="lab-jigsaw-clock"></span>
+        </div>
+        <p id="lab-jigsaw-feedback" class="duel-feedback" role="status"></p>
+        <div id="lab-jigsaw-board"></div>
+      </section>
+      <section class="laboratorio-game" data-duel-game="ahorcado" aria-labelledby="lab-hangman-title" hidden>
+        <h3 id="lab-hangman-title">Ahorcado</h3>
+        <p>Adivina la palabra con la pista. Tienes 45 segundos y puedes equivocarte hasta seis veces.</p>
+        <div class="laboratorio-controls">
+          <button type="button" id="lab-hangman-start" class="sound">Iniciar prueba</button>
+          <span id="lab-hangman-clock"></span>
+        </div>
+        <p id="lab-hangman-feedback" class="duel-feedback" role="status"></p>
+        <div id="lab-hangman-board"></div>
+      </section>
+      <section class="laboratorio-game" data-duel-game="planeta" aria-labelledby="lab-planet-title" hidden>
+        <h3 id="lab-planet-title">Estalla el planeta</h3>
+        <p>Toca el botón lo más rápido que puedas. Cada toque infla tu planeta hasta hacerlo estallar.</p>
+        <div class="laboratorio-controls">
+          <button type="button" id="lab-planet-start" class="sound">Iniciar prueba</button>
+          <span id="lab-planet-clock"></span>
+        </div>
+        <p id="lab-planet-feedback" class="duel-feedback" role="status"></p>
+        <div id="lab-planet-board"></div>
+      </section>
+      <section class="laboratorio-game" data-duel-game="simon" aria-labelledby="lab-simon-title" hidden>
+        <h3 id="lab-simon-title">Simón</h3>
+        <p>Mira las luces y repite la secuencia en 5 segundos. Cada ronda agrega un color.</p>
+        <label for="lab-simon-level">Dificultad de Simón</label><select id="lab-simon-level"><option>Fácil</option><option selected>Medio</option><option>Difícil</option></select><p class="hint">Fácil: luces lentas. Medio y difícil: luces más rápidas y una voz que puede decir otro color. Siempre sigue las luces.</p>
+        <button type="button" id="lab-simon-start" class="sound">Iniciar prueba</button>
+        <div id="lab-simon-board"></div>
+        <p id="lab-simon-feedback" class="duel-feedback" role="status"></p>
+      </section>
+      <section class="laboratorio-game" data-duel-game="cuerda" aria-labelledby="lab-rope-title" hidden>
+        <h3 id="lab-rope-title">Salta la cuerda</h3>
+        <p>Salta cuando el borde se ilumine. La cuerda cambia de velocidad.</p>
+        <button type="button" id="lab-rope-start" class="sound">Iniciar prueba</button>
+        <div id="lab-rope-board"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
+

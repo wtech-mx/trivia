@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"code":"954FE543","capacity":2,"minutes":25,"categories":["Historia","Química","Matemáticas","Español","Música","Películas","Geografía","Ingenio"],"host":"3361f5614aa5b2da3a8bcf765bca4ec8b8a105ff05a0a3ed228e1c0da07440fa","teams":[],"started":false}

@@ -1,0 +1,7 @@
+#game-pause{color:#dbff8f;border-color:#7e9552;background:#293021}
+.trivia-pause-overlay{position:fixed;inset:0;z-index:220;display:grid;place-items:center;padding:22px;background:#100b20e8;backdrop-filter:blur(8px);overflow:auto;overscroll-behavior:contain}
+.trivia-pause-card{width:min(100%,570px);padding:clamp(25px,6vw,48px);text-align:center;border:1px solid #ab86db;border-radius:26px;background:radial-gradient(ellipse at 50% 0,#65418d66,transparent 80%),#21172f;box-shadow:0 18px 80px #06040e88}
+.pause-icon{display:grid;place-items:center;width:82px;height:82px;margin:0 auto 22px;border-radius:23px;border:2px solid #d5ff79;background:#343e25;color:#d5ff79;font:900 47px/1 system-ui;box-shadow:0 0 34px #d5ff7920}
+.trivia-pause-card h2{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:0 0 16px;letter-spacing:-.045em}
+.trivia-pause-card p{color:#d3c4e6;line-height:1.6;margin:0 0 23px;font-size:16px}
+.trivia-pause-card button{width:100%;min-height:54px}

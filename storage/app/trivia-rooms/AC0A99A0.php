@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"code":"AC0A99A0","capacity":2,"minutes":25,"categories":["Historia","Química","Matemáticas","Español","Música","Películas","Geografía"],"host":"020ae321478f3217173b003999ae473061a4e8c9ed981d0eee1b6c995c87a372","teams":[],"started":false}

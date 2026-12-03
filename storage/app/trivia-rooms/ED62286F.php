@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"code":"ED62286F","capacity":2,"minutes":25,"categories":["Historia","Química","Matemáticas","Español","Música","Películas","Geografía"],"host":"a6b450de07628799e4b27926ce9888978894a09f5c2f068b9402c9ef2df656e7","teams":{"103f3cd6d723f0bfb3e26df62cd8e0eed77a286e3a25dcba59c7686aaeba284e":{"name":"Aria","piece":"luna","ready":true},"26966915fc7be3552ae57c2887079ef3126d7be3c58f82b1c0c5eb51eb330731":{"name":"Pepe","piece":"orbit","ready":true}},"started":true}

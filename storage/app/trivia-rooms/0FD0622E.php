@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"code":"0FD0622E","capacity":2,"minutes":5,"categories":["Ingenio"],"difficulty":"Medio","layoutSeed":null,"host":"f01f7051ead72954e13e893adc3167a4f97d5db0ff2b8c6292e6d4366f030df3","participation":"classic","members":[],"practiceMaze":true,"teams":{"fe138b4323147dce580e1b38c6d606698af4e090f94fc69289a47ffec745a263":{"name":"Pokemon","piece":"pixel","ready":false,"joinCode":"F356F8"}},"started":false}

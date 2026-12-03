@@ -1,0 +1,8 @@
+.entry-actions { display:grid; gap:12px; margin:20px 0; }
+#member-form { display:grid; gap:16px; margin-top:24px; }
+#member-form[hidden] { display:none; }
+.team-identity { padding:18px; margin-bottom:20px; border:1px solid #ccff64; border-radius:16px; color:#d3ff75; overflow-wrap:anywhere; line-height:1.7; background:#ccff640b; }
+.team-votes { border:1px solid #736091; border-radius:18px; background:#9d72ee15; padding:18px; margin:20px 0; }
+.vote-bars { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:14px; }
+.vote-bars span { padding:12px 4px; border-radius:10px; text-align:center; background:linear-gradient(0deg,#b788ff50 var(--fill),#ffffff08 var(--fill)); font-weight:800; }
+.answer.vote-selected { outline:3px solid #ceff68; background:#ceff6820; }

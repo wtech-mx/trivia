@@ -1,0 +1,19 @@
+.laboratorio{width:min(1100px,94%);margin:0 auto 40px}
+.laboratorio-panel{padding:clamp(16px,4vw,36px);border:1px solid #493763;border-radius:24px;background:radial-gradient(ellipse at top right,#392556,#1a1626 65%)}
+.laboratorio-panel h1{font-size:clamp(36px,7vw,70px);line-height:1;margin:8px 0 20px}
+.laboratorio-panel h2{margin:0;color:var(--lime)}
+.laboratorio-panel p{line-height:1.45}
+.laboratorio-controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.laboratorio-controls #lab-start{background:var(--lime);color:#1a1626;font-weight:800}
+#lab-stats{display:flex;gap:10px;font:700 14px var(--mono)}
+#lab-stats span{padding:8px 10px;border-radius:8px;background:#16121f;color:#e7d8ff}
+#lab-stats[hidden],#lab-images[hidden],#lab-retry[hidden]{display:none}
+
+#lab-open-duel{margin-top:10px}
+.laboratorio-picker{display:grid;gap:8px;max-width:360px;margin-top:16px}
+.laboratorio-picker label{font-weight:700}
+.laboratorio-picker select{width:100%;min-height:44px;padding:8px 12px;border:1px solid #8563af;border-radius:10px;background:#21182f;color:var(--ink);font:inherit;color-scheme:dark}
+.laboratorio-picker select:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.laboratorio-game{margin-top:22px;padding-top:16px;border-top:1px solid #493763}
+.laboratorio-game h3{margin:0;font-size:clamp(18px,3vw,25px)}
+.laboratorio-picker[hidden],.laboratorio-game[hidden]{display:none}

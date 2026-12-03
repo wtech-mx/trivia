@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"code":"D89630C9","capacity":2,"minutes":15,"categories":["Historia","Química","Matemáticas","Español","Música","Películas","Geografía","Ingenio","Deportes"],"difficulty":"Todos","layoutSeed":null,"host":"fc54346b1322b870321a843daff88e275bd48f54305b6f1b4c449c3664b22c36","teams":{"4c2e4ffb12cb74b514f4eafe1d5c46b2112951675b30d2faea4d3ea22a6726da":{"name":"Aria","piece":"luna","ready":true}},"started":false}

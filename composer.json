@@ -1,0 +1,13 @@
+{
+    "name": "trivia-rift/juego",
+    "description": "Pantalla inicial de un juego de trivia por equipos.",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "laravel/framework": "^12.0"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"code":"A4F076C4","capacity":2,"minutes":5,"categories":["Ingenio"],"difficulty":"Medio","layoutSeed":null,"host":"e74b34dc7b0a1b092778d4234b263fbd1774ef6674eab48dd5b3bb6c1bf76ca0","participation":"classic","members":[],"practiceMaze":true,"practiceDuel":"runner","teams":[],"started":false}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100e18">
+<title>Banco de preguntas · Trivia Rift</title>
+<link rel="stylesheet" href="juego.css?v=3">
+<link rel="stylesheet" href="editor.css?v=5">
+<script defer src="onda.js"></script>
+<script defer src="editor.js?v=7"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand editor-brand" href="./"><span class="mark" aria-hidden="true">✦</span> TRIVIA<span>RIFT</span></a>
+  <a class="editor-link" href="./">← Volver al juego</a>
+</header>
+<main class="editor-main">
+  <h1>Banco de <em>preguntas.</em></h1>
+  <div class="editor-layout">
+    <section class="setup editor-form-panel" aria-labelledby="form-title">
+      <h2 id="form-title">Nueva pregunta</h2>
+      <form id="question-form">
+        <div class="editor-fields">
+          <label>Categoría <select id="question-category" name="category" required></select></label>
+          <label>Dificultad <select id="question-level" name="difficulty" required></select></label>
+          <label>Tipo de pista
+            <select id="question-type" name="type">
+              <option value="text">Solo texto</option><option value="image">Imagen</option>
+              <option value="audio">Audio</option><option value="video">Video</option>
+            </select>
+          </label>
+        </div>
+        <label>Pregunta <textarea id="question-prompt" name="prompt" rows="2" maxlength="250" required></textarea></label>
+        <fieldset class="editor-options">
+          <legend>Opciones</legend>
+          <p class="hint">Cada opción puede llevar texto, una imagen o ambos. Marca el círculo de la respuesta correcta.</p>
+          <div id="option-fields"></div>
+        </fieldset>
+        <div id="asset-fields" hidden>
+          <label>Archivo de la pista <input id="question-asset" name="asset" type="file"></label>
+          <p class="hint" id="asset-hint"></p>
+          <figure id="asset-thumbnail" hidden>
+            <figcaption id="asset-thumbnail-label"></figcaption>
+            <div id="asset-thumbnail-media"></div>
+          </figure>
+          <label id="seconds-field">Duración de la pista en segundos <input id="question-seconds" name="seconds" type="number" min="2" max="30" step="0.1" value="5"></label>
+          <section id="audio-wave" class="audio-wave" aria-label="Recorte visual de audio" hidden>
+            <p class="hint" id="wave-status" role="status">Carga un archivo para ver su forma de onda.</p>
+            <div id="wave-controls" hidden>
+              <div class="wave-actions">
+                <button class="editor-link" type="button" id="wave-play">▶ Escuchar selección</button>
+                <div class="wave-zoom">
+                  <button class="editor-link" type="button" id="wave-out" aria-label="Alejar la onda">−</button>
+                  <button class="editor-link" type="button" id="wave-in" aria-label="Acercar la onda">+</button>
+                </div>
+              </div>
+              <div class="wave-track" id="wave-track">
+                <canvas id="wave-canvas" aria-hidden="true"></canvas>
+                <span id="wave-selection" aria-hidden="true"></span>
+                <button class="wave-handle" id="wave-start" type="button" role="slider" aria-label="Inicio del fragmento"></button>
+                <button class="wave-handle" id="wave-end" type="button" role="slider" aria-label="Fin del fragmento"></button>
+                <span id="wave-playhead" aria-hidden="true" hidden></span>
+              </div>
+              <div class="wave-scale"><span id="wave-visible-start"></span><span id="wave-length"></span><span id="wave-visible-end"></span></div>
+              <label id="wave-pan-field" hidden>Desplazar vista <input id="wave-pan" type="range" min="0" step="0.01" value="0"></label>
+            </div>
+          </section>
+          <div class="editor-fields" id="audio-range" hidden>
+            <label>Inicio del audio <input id="audio-start" name="start" type="text" placeholder="1:20" value="0:00" maxlength="12"></label>
+            <label>Fin del audio <input id="audio-end" name="end" type="text" placeholder="1:25" value="0:05" maxlength="12"></label>
+          </div>
+        </div>
+        <div class="editor-actions">
+          <button class="editor-link" type="button" id="preview-question">Vista previa</button>
+          <button class="editor-link" type="button" id="cancel-edit" hidden>Cancelar edición</button>
+          <button class="start" type="submit" id="save-question">Guardar pregunta</button>
+        </div>
+        <p class="hint" id="editor-status" role="status"></p>
+      </form>
+    </section>
+    <section class="setup editor-list-panel" aria-labelledby="list-title">
+      <h2 id="list-title">Mis preguntas</h2>
+      <details class="import-box">
+        <summary>Importar desde Excel</summary>
+        <p><a class="editor-link" href="plantilla-trivia.xlsx" download>Descargar plantilla</a></p>
+        <form id="import-questions">
+          <label>Excel .xlsx o CSV UTF-8 <input type="file" name="sheet" accept=".xlsx,.csv" required></label>
+          <label>ZIP de imágenes (opcional) <input type="file" name="images" accept=".zip"></label>
+          <p class="hint">Escribe los nombres de las imágenes en Excel y pon los archivos en la raíz del ZIP. Admite hasta 6,000 filas.</p>
+          <button type="submit" class="editor-link">Importar preguntas</button>
+        </form>
+        <p class="hint" id="import-status" role="status"></p>
+        <ul id="import-errors"></ul>
+      </details>
+      <label>Filtrar por categoría <select id="filter-category"><option value="">Todas</option></select></label>
+      <p id="catalog-count" class="hint" role="status"></p>
+      <ul id="question-list"></ul>
+      <div class="editor-actions"><button type="button" class="editor-link" id="page-prev" disabled>Anterior</button><button type="button" class="editor-link" id="page-next" disabled>Siguiente</button></div>
+    </section>
+  </div>
+</main>
+<dialog id="question-preview" aria-labelledby="preview-title">
+  <h2 id="preview-title">Vista previa</h2>
+  <p id="preview-category" class="eyebrow"></p>
+  <div id="preview-media"></div>
+  <p id="preview-prompt"></p>
+  <ol id="preview-options"></ol>
+  <form method="dialog"><button class="start">Cerrar vista previa</button></form>
+</dialog>
+<dialog id="delete-question" aria-labelledby="delete-title">
+  <h2 id="delete-title">Eliminar pregunta</h2>
+  <p id="delete-prompt"></p>
+  <form method="dialog" class="editor-actions">
+    <button class="editor-link" value="cancel" autofocus>Cancelar</button>
+    <button class="editor-link editor-danger" value="confirm">Eliminar</button>
+  </form>
+</dialog>
+</body>
+</html>
+

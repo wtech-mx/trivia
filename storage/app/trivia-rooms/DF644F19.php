@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"code":"DF644F19","capacity":2,"minutes":25,"categories":["Historia","Química","Matemáticas","Español","Música","Películas","Geografía"],"host":"ce8b2b29165967eefcd8836322f2904c629beb2db07c111a0c6c10b4ce728b5d","teams":[],"started":false}

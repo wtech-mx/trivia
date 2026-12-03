@@ -1,0 +1,19 @@
+.planet-race{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:720px;margin:12px auto}
+.planet-lane:only-of-type{grid-column:1/-1}
+.planet-lane{display:grid;justify-items:center;min-width:0;padding:10px 8px;border:1px solid #69528e;border-radius:15px;background:radial-gradient(ellipse at center,#2d1a4c,#141021 72%);color:#efe3ff;text-align:center}
+.planet-lane strong{overflow-wrap:anywhere}
+.planet-lane span{color:#dbffc0;font:700 13px var(--mono)}
+.planet-sky{position:relative;display:grid;place-items:center;isolation:isolate;width:100%;height:clamp(92px,22vw,165px);overflow:hidden}
+.planet-sphere{width:clamp(64px,17vw,136px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 33% 24%,#ffffffc9 0,transparent 29%),repeating-linear-gradient(154deg,#9cf3f8 0 12%,#597adb 17%,#7853d7 32%,#a0dcff 48%);box-shadow:inset -10px -10px 24px #23175cba,0 0 24px #7eb2ffaa;transform:scale(var(--planet-scale,.38));transition:transform 100ms ease-out}
+.planet-lane:nth-child(2) .planet-sphere{filter:hue-rotate(79deg)}
+.planet-lane progress{width:min(95%,225px);height:12px;accent-color:#c4ff74;margin-bottom:5px}
+.planet-burst{position:absolute;width:clamp(60px,17vw,140px);aspect-ratio:1;border-radius:50%;opacity:0;background:repeating-conic-gradient(from 10deg,#edffb2 0deg 7deg,transparent 9deg 29deg);pointer-events:none}
+.planet-exploded .planet-sphere{visibility:hidden}
+.planet-exploded .planet-burst{animation:planet-pop .75s ease-out both}
+.planet-pump{grid-column:1/-1;min-height:64px;border:0;border-radius:14px;background:#d2ff75;color:#1c1728;font-family:inherit;font-size:clamp(20px,6vw,34px);font-weight:900;cursor:pointer;touch-action:manipulation;user-select:none;box-shadow:0 4px 0 #8bb546}
+.planet-pump:active{transform:translateY(3px);box-shadow:0 1px 0 #8bb546}
+.planet-pump:disabled{opacity:.65;cursor:default}
+.planet-pump[hidden]{display:none}
+@keyframes planet-pop{0%{opacity:1;transform:scale(.3)}55%{opacity:1;transform:scale(1.2)}100%{opacity:.35;transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){.planet-sphere{transition:none}.planet-exploded .planet-burst{animation:none;opacity:1}}
+

@@ -1,0 +1,13 @@
+.simon-board{width:min(100%,460px);margin:12px auto}
+.simon-status{text-align:center;color:#dfff99;font:700 clamp(14px,3vw,22px) var(--mono)}
+.simon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.simon-grid button{--light:#7cbdff;min-height:clamp(65px,15vw,115px);border:2px solid var(--light);border-radius:16px;background:color-mix(in srgb,var(--light) 22%,#171222);color:#fff;font-family:inherit;font-weight:800;font-size:clamp(15px,4vw,22px);touch-action:manipulation;cursor:pointer}
+.simon-grid button:nth-child(2){--light:#ffe36a}
+.simon-grid button:nth-child(3){--light:#ff788a}
+.simon-grid button:nth-child(4){--light:#a9f67c}
+.simon-grid button:disabled{cursor:default}
+.simon-grid button.lit{background:var(--light);color:#191224;box-shadow:0 0 22px var(--light)}
+.simon-grid button:focus-visible{outline:3px solid white;outline-offset:2px}
+
+
+.simon-rule { padding:12px 16px;border:1px solid #b892e4;border-radius:14px;color:#e0ffa1;background:#a675e516;font-weight:800;text-align:center;line-height:1.5; }

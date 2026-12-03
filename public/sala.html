@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100e18">
+<title>Sala de juego · Trivia Rift</title>
+<link rel="stylesheet" href="juego.css?v=9">
+<link rel="stylesheet" href="sala.css?v=3">
+<link rel="stylesheet" href="partida.css?v=21">
+<script defer src="qr.js"></script>
+<script defer src="fondo.js?v=8"></script>
+<script defer src="sonido.js?v=2"></script>
+<script defer src="pantalla.js"></script>
+<script defer src="sala.js?v=9"></script>
+<script defer src="tablero.js?v=6"></script>
+<link rel="stylesheet" href="pausa.css?v=1">
+<script defer src="pausa.js?v=3"></script>
+<script defer src="partida.js?v=42"></script>
+<link rel="stylesheet" href="sopa.css?v=1">
+  <script defer src="sopa.js?v=1"></script>
+  <link rel="stylesheet" href="rompecabezas.css?v=1">
+  <script defer src="rompecabezas.js?v=1"></script>
+  <link rel="stylesheet" href="ahorcado.css?v=1">
+  <script defer src="ahorcado.js?v=1"></script>
+  <link rel="stylesheet" href="planeta.css?v=1">
+  <script defer src="planeta.js?v=1"></script>
+  <link rel="stylesheet" href="simon.css?v=2">
+  <script defer src="simon.js?v=7"></script>
+  <link rel="stylesheet" href="cuerda.css?v=1">
+  <script defer src="cuerda.js?v=2"></script>
+  <link rel="stylesheet" href="laberinto.css?v=5">
+<script defer src="laberinto.js?v=10"></script>
+<link rel="stylesheet" href="carrera.css?v=4">
+<script type="module" src="carrera-3d.js?v=2"></script>
+<script defer src="carrera.js?v=7"></script>
+<link rel="stylesheet" href="minijuegos-instrucciones.css?v=2">
+<script defer src="minijuegos-instrucciones.js?v=1"></script>
+<script defer src="duelo.js?v=16"></script>
+<script defer src="jsQR.js"></script>
+<script defer src="escaner.js"></script>
+<link rel="stylesheet" href="participation.css?v=1">
+</head>
+<body>
+  <div class="room-ambience" id="room-ambience" aria-hidden="true" hidden>
+    <i class="lima" style="--x:7%;--y:24%;--size:4px;--time:21s;--delay:-8s;--dx:75px;--dy:-145px"></i>
+    <i class="violeta" style="--x:17%;--y:14%;--size:3px;--time:28s;--delay:-15s;--dx:-65px;--dy:-190px"></i>
+    <i class="cian" style="--x:35%;--y:24%;--size:5px;--time:25s;--delay:-18s;--dx:80px;--dy:-140px"></i>
+    <i class="violeta" style="--x:54%;--y:12%;--size:4px;--time:32s;--delay:-6s;--dx:-155px;--dy:-100px"></i>
+    <i class="lima" style="--x:75%;--y:18%;--size:3px;--time:24s;--delay:-16s;--dx:112px;--dy:-148px"></i>
+    <i class="violeta" style="--x:92%;--y:28%;--size:5px;--time:30s;--delay:-20s;--dx:-103px;--dy:-145px"></i>
+    <i class="violeta" style="--x:8%;--y:49%;--size:6px;--time:25s;--delay:-7s;--dx:90px;--dy:-175px"></i>
+    <i class="lima" style="--x:28%;--y:51%;--size:4px;--time:30s;--delay:-18s;--dx:95px;--dy:-200px"></i>
+    <i class="cian" style="--x:47%;--y:58%;--size:3px;--time:26s;--delay:-5s;--dx:-85px;--dy:-132px"></i>
+    <i class="violeta" style="--x:67%;--y:47%;--size:5px;--time:33s;--delay:-24s;--dx:130px;--dy:-173px"></i>
+    <i class="cian" style="--x:85%;--y:55%;--size:4px;--time:24s;--delay:-11s;--dx:-98px;--dy:-125px"></i>
+    <i class="lima" style="--x:95%;--y:63%;--size:3px;--time:32s;--delay:-14s;--dx:-94px;--dy:-133px"></i>
+    <i class="cian" style="--x:14%;--y:77%;--size:4px;--time:28s;--delay:-22s;--dx:125px;--dy:-119px"></i>
+    <i class="violeta" style="--x:35%;--y:82%;--size:6px;--time:23s;--delay:-16s;--dx:-135px;--dy:-135px"></i>
+    <i class="lima" style="--x:56%;--y:72%;--size:5px;--time:30s;--delay:-9s;--dx:84px;--dy:-155px"></i>
+    <i class="cian" style="--x:73%;--y:80%;--size:4px;--time:27s;--delay:-18s;--dx:-124px;--dy:-152px"></i>
+    <i class="violeta" style="--x:90%;--y:83%;--size:6px;--time:24s;--delay:-5s;--dx:-100px;--dy:-171px"></i>
+    <i class="violeta" style="--x:48%;--y:94%;--size:3px;--time:28s;--delay:-19s;--dx:94px;--dy:-140px"></i>
+  </div>
+<header class="top">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true">✦</span> TRIVIA<span>RIFT</span></a>
+  <div class="menu-controls">
+    <button type="button" id="fullscreen-button" class="sound" aria-pressed="false" hidden><span aria-hidden="true">⛶</span> <span id="fullscreen-label">Pantalla completa</span></button>
+    <span class="room-badge">SALA <strong id="room-code">········</strong></span>
+  </div>
+</header>
+<p class="fullscreen-status hint" id="fullscreen-status" role="status" hidden></p>
+<main class="lobby">
+  <p id="loading" role="status">Conectando con la sala…</p>
+  <section id="room" hidden>
+    <div class="lobby-heading">
+      <p class="eyebrow" id="room-details"></p>
+      <h1 id="room-title">Sala de <em>espera.</em></h1>
+      <p class="lobby-description" id="room-description"></p>
+    </div>
+    <div class="host-grid" id="host" hidden>
+      <section class="setup invite">
+        <h2>Invita a los equipos</h2>
+        <canvas id="invite-qr" width="270" height="270" aria-label="Código QR de la invitación"></canvas>
+        <a id="invite-link"></a>
+        <button type="button" class="secondary" id="copy-link">Copiar enlace</button>
+        <details id="lan-options" hidden>
+          <summary>Ajustar dirección para celulares</summary>
+          <label for="lan-host">IP Wi‑Fi de la computadora</label>
+          <input id="lan-host" list="lan-addresses" placeholder="192.168.1.74" inputmode="url" maxlength="45">
+          <datalist id="lan-addresses"></datalist>
+          <p class="hint">Usa la dirección IPv4 de Wi‑Fi que muestra <code>ipconfig</code>.</p>
+        </details>
+        <p class="hint" id="invite-status" role="status"></p>
+      </section>
+      <section class="setup roster">
+        <h2>Equipos</h2>
+        <p id="ready-count" role="status" class="hint"></p>
+        <ul id="team-list"></ul>
+        <p class="hint">La partida empieza cuando todos estén listos.</p>
+        <button type="button" class="secondary" id="lobby-sound" aria-pressed="false">♪ Activar sonido</button>
+      </section>
+    </div>
+    <section class="setup player" id="player" hidden>
+      <div id="participation-entry" hidden>
+        <h2>¿Cómo vas a jugar?</h2>
+        <div class="entry-actions"><button type="button" class="secondary" id="choose-captain">Crear equipo como capitán</button><button type="button" class="secondary" id="choose-member">Unirme a un equipo</button></div>
+      </div>
+      <form id="member-form" hidden>
+        <label for="member-name">Tu nombre</label><input id="member-name" maxlength="24" required autocomplete="nickname" placeholder="Ej. Ana">
+        <label for="member-code">Código de tu equipo</label><input id="member-code" maxlength="6" minlength="6" required autocomplete="off" placeholder="Pídeselo a tu capitán" style="text-transform:uppercase">
+        <button class="start" type="submit">Unirme al equipo</button>
+      </form>
+      <div id="team-identity" class="team-identity" hidden></div>
+      <p id="member-wait" class="hint" hidden></p>
+      <form id="choose-form">
+        <label class="field-label" for="team-name">Nombre del equipo</label>
+        <input id="team-name" maxlength="24" required placeholder="Ej. Los Relámpagos" autocomplete="off">
+        <h2>Elige tu ficha</h2>
+        <div class="piece-grid" id="pieces"></div>
+        <p class="hint" id="selection" role="status"></p>
+        <button type="submit" class="start" id="ready" disabled>Confirmar equipo</button>
+      </form>
+    </section>
+    <section class="setup player" id="started" hidden>
+      <h2>¡Partida iniciada!</h2>
+      <p class="hint">Los equipos ya están conectados y sus fichas quedaron asignadas.</p>
+      <ul id="started-teams"></ul>
+      <a class="secondary" href="./">Volver al menú</a>
+    </section>
+    <section class="game-layout" id="game" hidden>
+      <div class="setup game-map" id="game-map">
+        <h2>Tablero</h2>
+        <div id="map-die-slot"></div>
+        <div id="moving-teams" aria-label="Equipos en movimiento"></div>
+        <div class="board-stage">
+          <div id="board-camera" class="board-camera">
+          <ol class="game-board" id="game-board" aria-label="Casillas"></ol>
+          <div id="board-motion" aria-hidden="true"></div>
+          </div>
+        </div>
+        <ul id="game-teams" aria-label="Posiciones de los equipos"></ul>
+      </div>
+      <div class="setup" id="game-panel">
+        <p id="game-team-identity" class="team-identity" hidden></p>
+        <div id="victory-confetti" aria-hidden="true" hidden></div>
+        <div class="game-clocks"><span class="game-clock" id="game-clock" aria-label="Tiempo de partida"></span><span class="game-clock" id="turn-clock" aria-label="Tiempo del turno" hidden></span><button type="button" class="secondary" id="game-pause" hidden>Ⅱ Pausar partida</button><button type="button" class="secondary" id="game-sound" aria-pressed="false">♪ Activar sonido</button></div>
+        <div id="panel-die-slot"><span id="game-die" role="img" aria-label="Dado" hidden>⚄</span></div>
+        <p class="eyebrow" id="game-category"></p>
+        <div id="start-countdown" class="start-countdown" hidden><strong id="start-countdown-number"></strong><span>La partida está por comenzar</span></div>
+        <div class="phone-alert" id="phone-alert" hidden>
+          <span class="phone-icon" aria-hidden="true"></span>
+          <div><strong id="phone-instruction"></strong><span id="phone-count"></span></div>
+        </div>
+        <section id="game-clue" class="game-clue" aria-label="Pista multimedia" hidden>
+          <img id="clue-image" alt="Escena de la pista" hidden>
+          <video id="clue-video" playsinline preload="metadata" hidden></video>
+          <div class="clue-wave" id="clue-wave" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="game-clock" id="clue-seconds" aria-label="Tiempo de la pista" hidden></span>
+          <strong id="clue-countdown" class="clue-countdown" aria-label="Cuenta regresiva de la pista" hidden></strong>
+          <button type="button" class="start" id="clue-start" hidden></button>
+          <button type="button" class="secondary" id="clue-continue" hidden>Ir a la pregunta</button>
+          <p class="hint" id="clue-status" role="status"></p>
+          <audio id="clue-audio" preload="auto"></audio>
+        </section>
+        <div id="game-verdict" class="game-verdict" role="status" hidden>
+          <span id="verdict-symbol" class="verdict-symbol" aria-hidden="true"></span>
+          <strong id="verdict-label"></strong>
+        </div>
+        <div aria-live="polite">
+          <h2 id="game-title"></h2>
+          <p id="game-question"></p>
+          <p id="game-message"></p>
+          <div id="duel-briefing" hidden></div>
+          <section id="duel-panel" class="duel-panel" aria-label="Duelo" hidden>
+            <div id="duel-score" class="duel-score"></div>
+            <p id="duel-instructions" class="hint"></p>
+            <div id="duel-runner" hidden></div>
+            <div id="duel-maze" hidden></div>
+            <div id="duel-rope" hidden></div>
+            <div id="duel-simon" hidden></div>
+            <div id="duel-planet" hidden></div>
+            <div id="duel-hangman" hidden></div>
+            <div id="duel-jigsaw" hidden></div>
+            <div id="duel-words" hidden></div>
+            <div id="duel-images" class="duel-images" hidden></div>
+            <p id="duel-feedback" class="duel-feedback" role="status"></p>
+          </section>
+          <div id="mystery-effect" class="mystery-effect" hidden>
+            <div class="mystery-emblem" aria-hidden="true">
+              <span id="mystery-icon"></span><span id="mystery-icon-extra" hidden></span>
+            </div>
+            <div class="mystery-copy"><span>CASILLA INCÓGNITA</span><strong id="mystery-name"></strong><p id="mystery-detail"></p></div>
+          </div>
+          <div id="game-correct" hidden><span>RESPUESTA CORRECTA</span><img id="correct-image" alt="Imagen de la respuesta correcta" hidden><strong id="correct-answer"></strong></div>
+        </div>
+        <section id="team-votes" class="team-votes" aria-live="polite" hidden></section>
+        <div class="answers" id="answers"></div>
+        <button type="button" class="start" id="game-roll" hidden>Tirar dado</button>
+        <button type="button" class="start" id="game-steal" hidden>Robar pregunta</button>
+        <a class="secondary" id="game-return" href="./" hidden>Volver al menú</a>
+        <button type="button" class="start" id="play-again" hidden>Jugar de nuevo</button>
+        <button type="button" class="secondary" id="phone-map-toggle" aria-controls="game-map" aria-expanded="true" hidden>Ocultar mapa</button>
+      </div>
+    </section>
+  </section>
+  <p class="error" id="room-error" role="alert" hidden></p>
+  <p class="hint" id="connection-status" role="status"></p>
+</main>
+<dialog id="replay-scanner" aria-labelledby="scanner-title">
+  <h2 id="scanner-title">Escanea la nueva sala</h2>
+  <video id="scanner-preview" playsinline muted hidden></video>
+  <input id="scanner-photo" class="sr-only" type="file" accept="image/*" capture="environment" tabindex="-1">
+  <button type="button" class="secondary" id="scanner-capture">Tomar foto del QR</button>
+  <p class="hint" id="scanner-status" role="status"></p>
+  <form id="scanner-code">
+    <label for="next-room-code">También puedes escribir el código de sala</label>
+    <input id="next-room-code" maxlength="8" pattern="[A-Fa-f0-9]{8}" placeholder="Código de 8 caracteres" required autocomplete="off">
+    <button type="submit" class="secondary">Entrar</button>
+  </form>
+  <form method="dialog"><button class="start">Cerrar</button></form>
+</dialog>
+</body>
+</html>
+

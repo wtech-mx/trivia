@@ -1,0 +1,15 @@
+.rope-game{width:min(100%,620px);margin:12px auto;text-align:center}
+.rope-stage{position:relative;isolation:isolate;aspect-ratio:30/11;display:flex;justify-content:space-evenly;align-items:end;border:1px solid #7753a6;border-radius:20px;background:radial-gradient(ellipse at bottom,#563581,#1a122d 68%);overflow:hidden}
+.rope-stage::before,.rope-stage::after{content:"";position:absolute;top:46%;left:4%;width:8px;height:29%;border-radius:10px;background:#b593ed}
+.rope-stage::after{left:auto;right:4%}
+.rope-stage.rope-cue{border-color:#daff83;box-shadow:0 0 18px #baff5d66}
+.rope-stage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rope-stage canvas.rope-front{z-index:2}
+.rope-player{display:grid;justify-items:center;gap:4px;z-index:1;min-width:0;max-width:36%;margin-bottom:4%;color:#f6eaff}
+.rope-player strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:clamp(11px,3vw,18px)}
+.rope-player i{--robot:#9bdcff;position:relative;width:clamp(25px,9vw,58px);aspect-ratio:1;border-radius:12px;background:radial-gradient(circle at 31% 39%,#22183a 0 7%,transparent 8%),radial-gradient(circle at 69% 39%,#22183a 0 7%,transparent 8%),linear-gradient(145deg,#ffffff,var(--robot) 42%,#785cbb);box-shadow:0 0 12px var(--robot)}
+.rope-player i::after{content:"";position:absolute;left:19%;right:19%;top:95%;height:13%;background:linear-gradient(90deg,var(--robot) 35%,transparent 36% 64%,var(--robot) 65%);border-radius:2px}
+.rope-player:nth-of-type(2) i{--robot:#f6a5ee}
+.rope-hit i{filter:saturate(1.6) hue-rotate(130deg);outline:2px solid #ff6a86}
+.rope-status{color:#daff83;font:800 clamp(14px,4vw,23px) var(--mono);margin:10px 0}
+.rope-game .planet-pump{width:100%}

@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"code":"35D08420","capacity":2,"minutes":40,"categories":["Historia","Química","Matemáticas","Español","Música","Películas","Geografía","Ingenio","Deportes","+18"],"difficulty":"Todos","layoutSeed":922228110,"host":"cadad812128b1cc081c3f38141ada4b786475ebb756bbf53ac4a1761222b6d76","participation":"classic","members":[],"practiceMaze":false,"practiceDuel":null,"practiceRunnerMode":"race","teams":[],"started":false}

@@ -1,0 +1,2 @@
+<?php exit; ?>
+{"code":"DF396ECB","capacity":2,"minutes":25,"categories":["Historia","Química","Matemáticas","Español","Música","Películas","Geografía","Ingenio"],"host":"595fcdaee156ba0a8f91434e958d812ea26c06251ff9b8ed881ce5afe89ed41b","teams":[],"started":false}
