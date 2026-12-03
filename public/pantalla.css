@@ -1,0 +1,12 @@
+/* A dedicated scrolling surface also works when a TV locks the fullscreen root. */
+html.trivia-scroll-root,html.trivia-scroll-root body{height:100%;overflow:hidden}
+.trivia-screen-scroll{position:relative;width:100%;height:100vh;height:var(--trivia-screen-height,100vh);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:auto;scrollbar-color:#a986d5 #20172e;scroll-padding-top:18px;scroll-padding-bottom:85px}
+.trivia-screen-content{min-height:100%;padding-bottom:12px}
+.trivia-screen-scroll::-webkit-scrollbar{width:12px}
+.trivia-screen-scroll::-webkit-scrollbar-track{background:#20172e}
+.trivia-screen-scroll::-webkit-scrollbar-thumb{background:#a986d5;border:3px solid #20172e;border-radius:12px}
+.screen-scroll-controls{position:fixed;right:20px;bottom:18px;z-index:35;display:flex;gap:8px;padding:7px;border:1px solid #80639f;border-radius:14px;background:#1a132bf2;box-shadow:0 6px 24px #08051180}
+.screen-scroll-controls button{min-height:43px;border:1px solid #a68ac8;border-radius:9px;padding:8px 14px;background:#30213f;color:#f7f3ff;font:700 15px system-ui,sans-serif;cursor:pointer}
+.screen-scroll-controls button:last-child{background:#d5ff71;color:#1b2310;border-color:#d5ff71}
+.screen-scroll-controls button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:720px){.screen-scroll-controls{right:10px;bottom:10px}.screen-scroll-controls button{padding:8px 10px}}

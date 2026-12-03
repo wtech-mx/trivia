@@ -3,15 +3,11 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+require_once __DIR__.'/editor-auth.php';
+
 function triviaEditorOnly(Request $request): void
 {
-    abort_unless(
-        in_array($request->server('REMOTE_ADDR'), ['127.0.0.1', '::1', '::ffff:127.0.0.1'], true)
-        && in_array($request->getHost(), ['localhost', '127.0.0.1', '[::1]', '::1'], true),
-        403,
-        'Abre el banco desde localhost en la computadora de Laragon.'
-    );
-    abort_unless($request->isMethodSafe() || $request->header('X-Trivia-Editor') === '1', 403);
+    triviaEditorAuthorize($request);
 }
 
 function triviaCatalogFile(): string
@@ -218,7 +214,9 @@ function triviaSaveQuestion(Request $request, ?string $id = null)
 Route::get('/banco', static function (Request $request) {
     triviaEditorOnly($request);
     return response(file_get_contents(base_path('resources/banco.html')))
-        ->header('Content-Type', 'text/html; charset=UTF-8');
+        ->header('Content-Type', 'text/html; charset=UTF-8')
+        ->header('Cache-Control', 'no-store, private')
+        ->header('X-Robots-Tag', 'noindex, nofollow');
 });
 
 Route::get('/banco/datos', static function (Request $request) {
@@ -234,7 +232,7 @@ Route::get('/banco/datos', static function (Request $request) {
         'levels' => TRIVIA_LEVELS,
         'questions' => array_values(triviaCatalogSnapshot()),
         'baseCounts' => $counts,
-    ])->header('Cache-Control', 'no-store');
+    ])->header('Cache-Control', 'no-store, private');
 });
 
 Route::post('/banco/preguntas', static fn (Request $request) => triviaSaveQuestion($request));

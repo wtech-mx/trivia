@@ -5,6 +5,35 @@ use Illuminate\Support\Facades\DB;
 
 require_once __DIR__.'/legacy-import.php';
 
+Artisan::command('trivia:editor-password {--user=admin : Usuario del banco}', function () {
+    $username = (string) $this->option('user');
+    if (!preg_match('/^[a-zA-Z0-9_-]{3,40}$/D', $username)) {
+        $this->error('Usa un nombre de 3 a 40 letras, números, guiones o guiones bajos.');
+        return 1;
+    }
+    $password = $this->secret('Nueva contraseña del banco (mínimo 12 caracteres)');
+    if (!is_string($password) || mb_strlen($password) < 12 || strlen($password) > 72) {
+        $this->error('Usa al menos 12 caracteres y como máximo 72 bytes.');
+        return 1;
+    }
+    if ($password !== $this->secret('Repite la contraseña')) {
+        $this->error('Las contraseñas no coinciden. No se modificó la configuración.');
+        return 1;
+    }
+    $file = base_path('.env');
+    if (!is_file($file)) { $this->error('Primero crea el .env privado del juego.'); return 1; }
+    $text = file_get_contents($file);
+    foreach (['TRIVIA_EDITOR_USERNAME' => $username, 'TRIVIA_EDITOR_PASSWORD_HASH' => password_hash($password, PASSWORD_BCRYPT, ['cost' => 12])] as $key => $value) {
+        $line = $key."='".$value."'";
+        $text = preg_match('/^'.preg_quote($key, '/').'=/m', $text)
+            ? preg_replace_callback('/^'.preg_quote($key, '/').'=[^\r\n]*/m', static fn () => $line, $text)
+            : rtrim($text)."\n".$line."\n";
+    }
+    if (file_put_contents($file, $text, LOCK_EX) !== strlen($text)) throw new RuntimeException('No se pudo escribir .env.');
+    $this->call('config:clear');
+    $this->info('Acceso configurado para '.$username.'. Abre /banco por HTTPS; el navegador pedirá usuario y contraseña.');
+})->purpose('Crear o cambiar la contraseña del banco remoto sin almacenarla en texto plano.');
+
 Artisan::command('trivia:import-legacy {--path= : Carpeta storage/app de la copia anterior} {--dry-run : Solo revisar, sin escribir}', function () {
     $path = $this->option('path') ?: storage_path('app');
     $snapshot = triviaLegacySnapshot($path);

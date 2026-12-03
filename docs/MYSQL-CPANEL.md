@@ -10,7 +10,7 @@ Los datos del juego se guardan en MySQL cuando `TRIVIA_STORAGE=mysql`. Las imág
 - `trivia_state`: historial de rotación de preguntas y bloqueos internos.
 - `trivia_migrations`: versión del esquema.
 
-El Banco sigue limitado a localhost, como antes. Esta migración no habilita un editor público sin contraseña. Desde el momento del cambio, editar archivos PHP de preguntas o el catálogo anterior no modifica las preguntas de MySQL.
+El Banco permite acceso local y acceso remoto autenticado por HTTPS. Consulta [Banco remoto y TV](BANCO-Y-TV.md) para configurarlo. Desde el momento del cambio, editar archivos PHP de preguntas o el catálogo anterior no modifica las preguntas de MySQL.
 
 ## Instalación inicial en cPanel con phpMyAdmin
 
@@ -81,7 +81,7 @@ El importador lee el banco personalizado, las preguntas base, las dificultades, 
 - Para cambios del esquema usa `php artisan migrate --force`. Nunca uses `migrate:fresh`, `migrate:reset` ni `migrate:refresh` sobre una instalación con datos.
 - Para un respaldo inicial/traslado: `php artisan trivia:export-sql /ruta/privada/trivia-respaldo.sql`. Para respaldos periódicos de una instalación activa usa además phpMyAdmin/cPanel y copia `public/media`; el SQL no contiene los archivos de audio o imagen.
 - No reimportes el SQL inicial en cada actualización ni reemplaces la base del servidor con una copia local antigua.
-- Local y servidor son bases independientes: las preguntas creadas localmente no se sincronizan solas. Para editar en el servidor se necesita un acceso administrativo autenticado, pendiente de implementar.
+- Local y servidor son bases independientes: las preguntas creadas localmente no se sincronizan solas. Para editar en el servidor configura el [acceso administrativo del Banco](BANCO-Y-TV.md).
 
 ## Verificación local
 
