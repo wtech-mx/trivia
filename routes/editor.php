@@ -103,17 +103,15 @@ function triviaMediaSeconds(string $value): ?float
 
 function triviaStoreEditorAsset(\Illuminate\Http\UploadedFile $upload, string $type): string
 {
-    $formats = [
-        'image' => ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'],
-        'audio' => ['audio/mpeg' => 'mp3', 'audio/wav' => 'wav', 'audio/x-wav' => 'wav', 'audio/vnd.wave' => 'wav',
-            'audio/mp4' => 'm4a', 'audio/x-m4a' => 'm4a', 'audio/ogg' => 'ogg', 'application/ogg' => 'ogg'],
-        'video' => ['video/mp4' => 'mp4', 'video/webm' => 'webm'],
-    ];
+    require_once __DIR__.'/media-format.php';
     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($upload->getPathname());
-    $ext = $formats[$type][$mime] ?? null;
-    abort_if($ext === null, 422, $type === 'image'
-        ? 'Usa una imagen JPG, PNG o WebP.'
-        : 'El archivo no coincide con el tipo de pista seleccionado.');
+    $ext = triviaEditorMediaExtension($upload->getPathname(), $type, $mime);
+    $message = match ($type) {
+        'image' => 'Usa una imagen JPG, PNG o WebP.',
+        'audio' => 'No se reconoció un audio compatible (formato detectado: '.$mime.'). Usa MP3, M4A, AAC, WAV, OGG/Opus o WebM. Si es una grabación de video, selecciona Video o exporta solo el audio.',
+        default => 'Usa un video MP4 o WebM.',
+    };
+    abort_if($ext === null, 422, $message);
     $asset = 'media/editor/'.bin2hex(random_bytes(16)).'.'.$ext;
     $dir = public_path('media/editor');
     if (!is_dir($dir) && !@mkdir($dir, 0775, true) && !is_dir($dir)) {
@@ -207,8 +205,29 @@ function triviaSaveQuestion(Request $request, ?string $id = null)
             }
             throw $error;
         }
-        return response()->json($catalog[$key], $id === null ? 201 : 200);
+        return response()->json(triviaEditorQuestionView($catalog[$key]), $id === null ? 201 : 200);
     });
+}
+
+function triviaEditorMediaStatus(array $question): ?string
+{
+    if (!in_array($question['media']['type'] ?? null, ['audio', 'video', 'image'], true)) return null;
+    $source = $question['media']['src'] ?? '';
+    if (!is_string($source) || trim($source) === '') return 'missing';
+    if (preg_match('~^https?://~i', $source)) return 'external';
+    $root = realpath(public_path());
+    $file = realpath(public_path($source));
+    if ($root === false || $file === false || !is_file($file)) return 'missing';
+    $root = str_replace('\\', '/', $root).'/';
+    $file = str_replace('\\', '/', $file);
+    return str_starts_with($file, $root) ? 'available' : 'missing';
+}
+
+function triviaEditorQuestionView(array $question): array
+{
+    $state = triviaEditorMediaStatus($question);
+    if ($state !== null) $question['mediaStatus'] = $state;
+    return $question;
 }
 
 Route::get('/banco', static function (Request $request) {
@@ -230,7 +249,7 @@ Route::get('/banco/datos', static function (Request $request) {
     return response()->json([
         'categories' => TRIVIA_CATEGORIES,
         'levels' => TRIVIA_LEVELS,
-        'questions' => array_values(triviaCatalogSnapshot()),
+        'questions' => array_values(array_map('triviaEditorQuestionView', triviaCatalogSnapshot())),
         'baseCounts' => $counts,
     ])->header('Cache-Control', 'no-store, private');
 });

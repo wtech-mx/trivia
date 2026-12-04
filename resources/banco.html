@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#100e18">
 <title>Banco de preguntas · Trivia Rift</title>
 <link rel="stylesheet" href="juego.css?v=3">
-<link rel="stylesheet" href="editor.css?v=5">
+<link rel="stylesheet" href="editor.css?v=6">
 <script defer src="onda.js"></script>
-<script defer src="editor.js?v=7"></script>
+<script defer src="editor.js?v=9"></script>
 </head>
 <body>
 <header class="top">
@@ -93,7 +93,16 @@
         <p class="hint" id="import-status" role="status"></p>
         <ul id="import-errors"></ul>
       </details>
-      <label>Filtrar por categoría <select id="filter-category"><option value="">Todas</option></select></label>
+      <div class="catalog-filters">
+        <label>Filtrar por categoría <select id="filter-category"><option value="">Todas</option></select></label>
+        <label>Tipo de pista <select id="filter-media">
+          <option value="">Todos</option>
+          <option value="text">Texto (sin pista)</option>
+          <option value="image">Imagen</option>
+          <option value="audio">Audio</option>
+          <option value="video">Video</option>
+        </select></label>
+      </div>
       <p id="catalog-count" class="hint" role="status"></p>
       <ul id="question-list"></ul>
       <div class="editor-actions"><button type="button" class="editor-link" id="page-prev" disabled>Anterior</button><button type="button" class="editor-link" id="page-next" disabled>Siguiente</button></div>

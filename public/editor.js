@@ -5,6 +5,7 @@ const form = $('question-form');
 const category = $('question-category');
 const level = $('question-level');
 const filter = $('filter-category');
+const mediaFilter = $('filter-media');
 const type = $('question-type');
 const asset = $('question-asset');
 const seconds = $('question-seconds');
@@ -13,7 +14,7 @@ const audioEnd = $('audio-end');
 const preview = $('question-preview');
 const removeDialog = $('delete-question');
 const save = $('save-question');
-const formats = { image: 'image/jpeg,image/png,image/webp', audio: '.mp3,.wav,.ogg,.m4a', video: '.mp4,.webm' };
+const formats = { image: 'image/jpeg,image/png,image/webp', audio: '.mp3,.wav,.ogg,.m4a,.aac,.opus,.webm,.weba,audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/webm', video: '.mp4,.webm' };
 const formatNames = { text: 'Texto', image: 'Imagen', audio: 'Audio', video: 'Video' };
 let catalog;
 let editing;
@@ -162,7 +163,7 @@ function syncMedia() {
   asset.accept = formats[type.value] ?? '';
   $('asset-hint').textContent = keepsAsset
     ? 'Puedes conservar el archivo actual o elegir uno nuevo.'
-    : audio ? 'Máximo 15 MB. Puedes subir la canción completa y elegir un tramo de hasta 30 segundos.'
+    : audio ? 'MP3, M4A, AAC, WAV, OGG/Opus o WebM. Máximo 15 MB; selecciona un fragmento de hasta 30 segundos.'
       : 'Máximo 15 MB. Usa una pista de 2 a 30 segundos.';
 }
 
@@ -234,16 +235,22 @@ function selectQuestion(question = null) {
 
 function renderCatalog() {
   const selected = filter.value;
-  const questions = catalog.questions.filter((question) => !selected || question.category === selected);
+  const selectedType = mediaFilter.value;
+  const questions = catalog.questions.filter((question) =>
+    (!selected || question.category === selected) && (!selectedType || (question.media?.type ?? 'text') === selectedType));
   const pages = Math.max(1, Math.ceil(questions.length / 30));
   page = Math.max(0, Math.min(page, pages - 1));
   $('page-prev').disabled = page === 0;
   $('page-next').disabled = page >= pages - 1;
   const base = selected ? (catalog.baseCounts[selected] ?? 0) : Object.values(catalog.baseCounts).reduce((sum, count) => sum + count, 0);
-  $('catalog-count').textContent = `${questions.length} propias · ${base} incluidas con el juego · Página ${page + 1} de ${pages}`;
+  $('catalog-count').textContent = selectedType
+    ? `${questions.length} propias · ${formatNames[selectedType]} · Página ${page + 1} de ${pages}`
+    : `${questions.length} propias · ${base} incluidas con el juego · Página ${page + 1} de ${pages}`;
   $('question-list').replaceChildren(...questions.slice(page * 30, (page + 1) * 30).map((question) => {
     const row = document.createElement('li');
     row.className = 'question-row';
+    row.dataset.mediaType = question.media?.type ?? 'text';
+    row.dataset.category = question.category;
     const prompt = document.createElement('p');
     prompt.textContent = question.prompt;
     const meta = document.createElement('div');
@@ -273,7 +280,17 @@ function renderCatalog() {
     const actions = document.createElement('div');
     actions.className = 'editor-actions';
     actions.append(edit, remove);
-    row.append(meta, prompt, actions);
+    row.append(meta, prompt);
+    if (['audio', 'video', 'image'].includes(question.media?.type)) {
+      const attachment = document.createElement('span');
+      const state = question.mediaStatus ?? (question.media.src ? 'available' : 'missing');
+      attachment.className = 'media-file-status';
+      attachment.dataset.state = state;
+      attachment.textContent = state === 'available' ? 'Archivo cargado'
+        : state === 'external' ? 'Enlace externo' : 'Sin archivo disponible';
+      row.append(attachment);
+    }
+    row.append(actions);
     return row;
   }));
 }
@@ -283,7 +300,9 @@ type.addEventListener('change', () => {
   syncMedia();
   refreshWaveform();
 });
-filter.addEventListener('change', () => { page = 0; if (catalog) renderCatalog(); });
+for (const control of [filter, mediaFilter]) {
+  control.addEventListener('change', () => { page = 0; if (catalog) renderCatalog(); });
+}
 $('page-prev').addEventListener('click', () => { page--; renderCatalog(); });
 $('page-next').addEventListener('click', () => { page++; renderCatalog(); });
 $('import-questions').addEventListener('submit', async (event) => {
