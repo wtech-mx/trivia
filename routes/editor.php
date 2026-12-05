@@ -78,6 +78,7 @@ function triviaCustomPool(string $category, string $difficulty = 'Todos'): array
 {
     $pool = [];
     foreach (triviaCatalogSnapshot() as $id => $question) {
+        if (isset($question['media']) && empty($question['media']['src'])) continue;
         if ($question['category'] !== $category || ($difficulty !== 'Todos' && ($question['difficulty'] ?? 'Medio') !== $difficulty)) {
             continue;
         }
@@ -182,7 +183,7 @@ function triviaSaveQuestion(Request $request, ?string $id = null)
                 if ($upload = $request->file('asset')) {
                     $newAssets[] = $source = triviaStoreEditorAsset($upload, $data['type']);
                 } else {
-                    abort_unless($priorMedia !== null && $priorMedia['type'] === $data['type'], 422, 'Adjunta un archivo para esta pista.');
+                    abort_unless($priorMedia !== null && $priorMedia['type'] === $data['type'] && !empty($priorMedia['src']), 422, 'Adjunta un archivo para esta pista.');
                     $source = $priorMedia['src'];
                 }
                 $media = ['type' => $data['type'], 'src' => $source, 'duration' => $duration];
@@ -197,6 +198,7 @@ function triviaSaveQuestion(Request $request, ?string $id = null)
             $catalog[$key] = [
                 'id' => $key, 'category' => $data['category'], 'difficulty' => $data['difficulty'], 'prompt' => $data['prompt'],
                 'options' => $options, 'optionImages' => $images, 'correct' => (int) $data['correct'], 'media' => $media,
+                'importId' => $previous['importId'] ?? '', 'reference' => $previous['reference'] ?? '',
             ];
             triviaWriteRoom($file, $catalog);
         } catch (Throwable $error) {

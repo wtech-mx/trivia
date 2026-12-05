@@ -65,6 +65,7 @@ function triviaDbPool(string $category, string $difficulty = 'Todos'): array
     $pool = [];
     foreach ($query->orderBy('source')->orderBy('id')->get(['id', 'source', 'pool_key', 'payload']) as $row) {
         $question = triviaDecode($row->payload);
+        if (isset($question['media']) && empty($question['media']['src'])) continue;
         if ($row->source === 'custom') {
             $correct = $question['correct'];
             $order = [$correct, ...array_diff([0, 1, 2, 3], [$correct])];

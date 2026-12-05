@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="juego.css?v=3">
 <link rel="stylesheet" href="editor.css?v=6">
 <script defer src="onda.js"></script>
-<script defer src="editor.js?v=9"></script>
+<script defer src="editor.js?v=10"></script>
 </head>
 <body>
 <header class="top">
@@ -32,6 +32,7 @@
           </label>
         </div>
         <label>Pregunta <textarea id="question-prompt" name="prompt" rows="2" maxlength="250" required></textarea></label>
+        <p class="hint" id="import-reference"></p>
         <fieldset class="editor-options">
           <legend>Opciones</legend>
           <p class="hint">Cada opción puede llevar texto, una imagen o ambos. Marca el círculo de la respuesta correcta.</p>
@@ -87,7 +88,7 @@
         <form id="import-questions">
           <label>Excel .xlsx o CSV UTF-8 <input type="file" name="sheet" accept=".xlsx,.csv" required></label>
           <label>ZIP de imágenes (opcional) <input type="file" name="images" accept=".zip"></label>
-          <p class="hint">Escribe los nombres de las imágenes en Excel y pon los archivos en la raíz del ZIP. Admite hasta 6,000 filas.</p>
+          <p class="hint">Admite hasta 6,000 filas. tipo_pista: texto, imagen, audio o video. Para audio/video indica id_importacion y referencia; aparecerán pendientes hasta cargar el archivo desde Editar. La referencia solo se muestra aquí. Para imágenes usa imagen_pista y un ZIP con los archivos en la raíz.</p>
           <button type="submit" class="editor-link">Importar preguntas</button>
         </form>
         <p class="hint" id="import-status" role="status"></p>

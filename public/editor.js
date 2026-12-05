@@ -150,7 +150,7 @@ function syncMedia() {
   refreshMediaThumbnail();
   const hasMedia = type.value !== 'text';
   const audio = type.value === 'audio';
-  const keepsAsset = editing?.media?.type === type.value;
+  const keepsAsset = editing?.media?.type === type.value && !!editing.media.src;
   $('asset-fields').hidden = !hasMedia;
   asset.disabled = !hasMedia;
   $('seconds-field').hidden = !hasMedia || audio;
@@ -211,6 +211,7 @@ async function checkAudioDuration(range, file, source) {
 
 function selectQuestion(question = null) {
   editing = question;
+  $('import-reference').textContent = question?.reference ? `Referencia privada: ${question.reference}` : '';
   form.reset();
   level.value = question?.difficulty ?? 'Medio';
   if (question) {
@@ -281,13 +282,19 @@ function renderCatalog() {
     actions.className = 'editor-actions';
     actions.append(edit, remove);
     row.append(meta, prompt);
+    if (question.reference) {
+      const reference = document.createElement('p');
+      reference.className = 'hint';
+      reference.textContent = `Referencia privada: ${question.reference}`;
+      row.append(reference);
+    }
     if (['audio', 'video', 'image'].includes(question.media?.type)) {
       const attachment = document.createElement('span');
       const state = question.mediaStatus ?? (question.media.src ? 'available' : 'missing');
       attachment.className = 'media-file-status';
       attachment.dataset.state = state;
       attachment.textContent = state === 'available' ? 'Archivo cargado'
-        : state === 'external' ? 'Enlace externo' : 'Sin archivo disponible';
+        : state === 'external' ? 'Enlace externo' : !question.media.src ? 'Pendiente de cargar archivo · No participa en partidas' : 'Sin archivo disponible';
       row.append(attachment);
     }
     row.append(actions);
@@ -317,9 +324,13 @@ $('import-questions').addEventListener('submit', async (event) => {
   errors.replaceChildren();
   try {
     const result = await api('importar', { method: 'POST', body: new FormData(importForm) });
-    message.textContent = `${result.imported} importadas · ${result.duplicates} duplicadas omitidas.`;
+    message.textContent = `${result.imported} importadas · ${result.duplicates} duplicadas omitidas.${result.pending ? ` ${result.pending} pendientes de cargar archivo; no participan en partidas.` : ''}`;
     importForm.reset();
     catalog = await api('datos');
+    const importedIds = new Set(result.importedIds ?? []);
+    catalog.questions.sort((a, b) => Number(importedIds.has(b.id)) - Number(importedIds.has(a.id)));
+    filter.value = '';
+    mediaFilter.value = '';
     page = 0;
     renderCatalog();
   } catch (error) {

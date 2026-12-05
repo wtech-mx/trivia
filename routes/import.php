@@ -128,10 +128,20 @@ function triviaValidateImport(iterable $rows): array
         $labels = array_map($get, ['opcion_a', 'opcion_b', 'opcion_c', 'opcion_d']);
         $pictures = array_map($get, array_slice(TRIVIA_IMPORT_IMAGES, 1));
         $clue = $get('imagen_pista');
+        $type = triviaImportMatch($get('tipo_pista'), ['texto', 'imagen', 'audio', 'video']);
+        if ($get('tipo_pista') === '') $type = $clue === '' ? 'texto' : 'imagen';
+        $importId = $get('id_importacion');
+        $reference = $get('referencia');
         $correct = strpos('ABCD', strtoupper($get('correcta')));
         $seconds = $get('segundos_imagen') === '' ? 5 : $get('segundos_imagen');
         $reason = null;
-        if (!$category || !$level || ($category === '+18' && $level === 'Fácil')) {
+        if (!$type || ($clue !== '' && $type !== 'imagen')) {
+            $reason = 'tipo_pista debe ser texto, imagen, audio o video. imagen_pista solo se admite con imagen.';
+        } elseif (($importId !== '' && !preg_match('/^[a-zA-Z0-9_-]{1,80}$/D', $importId)) || mb_strlen($reference) > 250) {
+            $reason = 'id_importacion admite hasta 80 letras, números, guiones o guiones bajos; referencia hasta 250 caracteres.';
+        } elseif (in_array($type, ['audio', 'video'], true) && ($importId === '' || $reference === '')) {
+            $reason = 'Las pistas de audio o video pendientes necesitan id_importacion y referencia para identificar el archivo que cargarás.';
+        } elseif (!$category || !$level || ($category === '+18' && $level === 'Fácil')) {
             $reason = 'Categoría o dificultad inválida. +18 solo admite Medio o Difícil.';
         } elseif ($prompt === '' || mb_strlen($prompt) > 250 || $correct === false || strlen($get('correcta')) !== 1) {
             $reason = 'Escribe una pregunta de hasta 250 caracteres y marca la correcta con A, B, C o D.';
@@ -161,6 +171,7 @@ function triviaValidateImport(iterable $rows): array
         $questions[] = [
             'category' => $category, 'difficulty' => $level, 'prompt' => $prompt, 'options' => $labels, 'correct' => $correct,
             'images' => $pictures, 'clue' => $clue, 'seconds' => (float) $seconds, 'row' => $rowNumber,
+            'type' => $type, 'importId' => $importId, 'reference' => $reference,
         ];
     }
     abort_if($columns === null || $count === 0, 422, 'Agrega al menos una pregunta debajo de los encabezados.');
@@ -203,13 +214,18 @@ Route::post('/banco/importar', static function (Request $request) {
             }
             foreach ($catalog as $item) {
                 $existing[$item['category'].'|'.triviaImportKey($item['prompt'])] = true;
+                if (!empty($item['importId'])) $existing['import|'.$item['category'].'|'.$item['importId']] = true;
             }
             $imported = $duplicates = 0;
+            $importedIds = [];
+            $pending = 0;
             $assets = [];
             $savedBytes = 0;
             try {
                 foreach ($questions as $question) {
-                    $key = $question['category'].'|'.triviaImportKey($question['prompt']);
+                    $key = $question['importId'] !== ''
+                        ? 'import|'.$question['category'].'|'.$question['importId']
+                        : $question['category'].'|'.triviaImportKey($question['prompt']);
                     if (isset($existing[$key])) {
                         $duplicates++;
                         continue;
@@ -243,11 +259,16 @@ Route::post('/banco/importar', static function (Request $request) {
                         'id' => $id, 'category' => $question['category'], 'difficulty' => $question['difficulty'],
                         'prompt' => $question['prompt'], 'options' => $question['options'], 'correct' => $question['correct'],
                         'optionImages' => array_map(static fn ($name) => $assets[$name] ?? null, $question['images']),
-                        'media' => $question['clue'] === '' ? null : [
-                            'type' => 'image', 'src' => $assets[$question['clue']], 'duration' => (int) round($question['seconds'] * 1000),
+                        'importId' => $question['importId'], 'reference' => $question['reference'],
+                        'media' => $question['type'] === 'texto' ? null : [
+                            'type' => ['imagen' => 'image', 'audio' => 'audio', 'video' => 'video'][$question['type']],
+                            'src' => $assets[$question['clue']] ?? '',
+                            'duration' => $question['type'] === 'imagen' ? (int) round($question['seconds'] * 1000) : 5000,
                         ],
                     ];
                     $existing[$key] = true;
+                    $importedIds[] = $id;
+                    if ($question['type'] !== 'texto' && $question['clue'] === '') $pending++;
                     $imported++;
                 }
                 if ($imported) {
@@ -259,7 +280,7 @@ Route::post('/banco/importar', static function (Request $request) {
                 }
                 throw $error;
             }
-            return response()->json(['imported' => $imported, 'duplicates' => $duplicates]);
+            return response()->json(['imported' => $imported, 'duplicates' => $duplicates, 'pending' => $pending, 'importedIds' => $importedIds]);
         });
     } finally {
         $archive?->close();
