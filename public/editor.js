@@ -14,7 +14,7 @@ const audioEnd = $('audio-end');
 const preview = $('question-preview');
 const removeDialog = $('delete-question');
 const save = $('save-question');
-const formats = { image: 'image/jpeg,image/png,image/webp', audio: '.mp3,.wav,.ogg,.m4a,.aac,.opus,.webm,.weba,audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/webm', video: '.mp4,.webm' };
+const formats = { image: 'image/jpeg,image/png,image/webp', audio: '.mp3,.wav,.ogg,.m4a,.aac,.opus,.webm,.weba,.3gp,.3gpp,.3g2,audio/mpeg,audio/mp4,audio/aac,audio/ogg,audio/webm,audio/3gpp,video/3gpp,audio/3gpp2,video/3gpp2', video: '.mp4,.webm' };
 const formatNames = { text: 'Texto', image: 'Imagen', audio: 'Audio', video: 'Video' };
 let catalog;
 let editing;
@@ -163,7 +163,7 @@ function syncMedia() {
   asset.accept = formats[type.value] ?? '';
   $('asset-hint').textContent = keepsAsset
     ? 'Puedes conservar el archivo actual o elegir uno nuevo.'
-    : audio ? 'MP3, M4A, AAC, WAV, OGG/Opus o WebM. Máximo 15 MB; selecciona un fragmento de hasta 30 segundos.'
+    : audio ? 'MP3, M4A, AAC, WAV, OGG/Opus, WebM o 3GP de solo audio. Máximo 15 MB; selecciona un fragmento de hasta 30 segundos.'
       : 'Máximo 15 MB. Usa una pista de 2 a 30 segundos.';
 }
 

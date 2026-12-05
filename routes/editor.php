@@ -109,7 +109,7 @@ function triviaStoreEditorAsset(\Illuminate\Http\UploadedFile $upload, string $t
     $ext = triviaEditorMediaExtension($upload->getPathname(), $type, $mime);
     $message = match ($type) {
         'image' => 'Usa una imagen JPG, PNG o WebP.',
-        'audio' => 'No se reconoció un audio compatible (formato detectado: '.$mime.'). Usa MP3, M4A, AAC, WAV, OGG/Opus o WebM. Si es una grabación de video, selecciona Video o exporta solo el audio.',
+        'audio' => 'No se reconoció una pista de solo audio compatible (formato detectado: '.$mime.'). Usa MP3, M4A, AAC, WAV, OGG/Opus, WebM o una grabación 3GP de solo audio. La extensión puede diferir del contenedor real; si contiene video, exporta solo el audio.',
         default => 'Usa un video MP4 o WebM.',
     };
     abort_if($ext === null, 422, $message);

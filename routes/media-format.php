@@ -55,9 +55,11 @@ function triviaEditorMediaExtension(string $file, string $type, ?string $mime = 
         ],
         'video' => ['video/mp4' => 'mp4', 'video/webm' => 'webm'],
     ];
-    // Phone audio in an MP4 container is sometimes identified as video/mp4.
+    // MP4/3GP share the ISO-BMFF track structure. Some phone recorders use
+    // a 3GP brand even when the filename ends in .m4a.
     // Verify its actual tracks instead of trusting the filename or client MIME.
-    if ($type === 'audio' && in_array($mime, ['video/mp4', 'application/mp4'], true)) {
+    if ($type === 'audio' && in_array($mime, ['video/mp4', 'application/mp4',
+        'audio/3gpp', 'video/3gpp', 'application/3gpp', 'audio/3gpp2', 'video/3gpp2'], true)) {
         return triviaMp4AudioOnly($file) ? 'm4a' : null;
     }
     return $formats[$type][$mime] ?? null;
