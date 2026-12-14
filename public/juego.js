@@ -199,7 +199,7 @@ const menuAudio = createTriviaAudio(true, (enabled, audioContext) => {
   byId('sound-label').textContent = enabled
     ? audioContext?.state === 'running' ? 'Sonido activo' : 'Sonido listo'
     : 'Sonido desactivado';
-  background(audioContext, enabled && audioContext?.state === 'running' ? { track: 'configuracion', volume: .26 } : null);
+  background(audioContext, enabled && audioContext?.state === 'running' ? { track: 'pixelland.mp3', volume: .26 } : null);
 }, [sound]);
 menuAudio.setEnabled(true);
 sound.addEventListener('click', async () => {

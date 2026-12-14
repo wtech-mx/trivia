@@ -2,7 +2,7 @@
 
 function backgroundScene(room) {
   if (!room?.host) return null;
-  if (!room.started) return { track: 'espera', volume: .27 };
+  if (!room.started) return { track: 'pixel-peeker-polka.mp3', volume: .24 };
   const game = room.game;
   if (!game || game.phase === 'finished') return null;
   if (['duel_instructions','duel_ready','duel'].includes(game.phase)) return { track: 'minijuegos.mp3', volume: .3 };
@@ -12,7 +12,8 @@ function backgroundScene(room) {
   }
   const quiet = ['countdown', 'attention', 'question', 'steal', 'steal_ready', 'steal_answer'].includes(game.phase)
     || game.clue?.type === 'image';
-  return { track: 'tirada', volume: quiet ? .10 : .26 };
+  return quiet ? { track: 'pixel-peeker-polka.mp3', volume: .10 }
+    : { track: 'tirada', volume: .26 };
 }
 
 const background = (() => {
