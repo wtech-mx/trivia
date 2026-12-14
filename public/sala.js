@@ -96,7 +96,7 @@ function render(next) {
   const changed = JSON.stringify(room) !== JSON.stringify(next);
   room = next;
   el('room-ambience').hidden = !room.host;
-  el('fullscreen-button').hidden = !room.host;
+  el('fullscreen-button').hidden = false;
   if (typeof syncGameBackground === 'function') syncGameBackground();
   el('loading').hidden = true;
   el('room').hidden = false;

@@ -29,7 +29,7 @@ document.body.append(scrollControls);
 
 function syncScreenScroll() {
   const overflow = screenScroll.scrollHeight > screenScroll.clientHeight + 8;
-  const wideScreen = window.innerWidth >= 900 || Boolean(document.fullscreenElement);
+  const wideScreen = window.innerWidth >= 900;
   scrollControls.hidden = !overflow || !wideScreen;
   scrollUp.hidden = screenScroll.scrollTop <= 4;
   scrollDown.hidden = screenScroll.scrollTop + screenScroll.clientHeight >= screenScroll.scrollHeight - 4;
@@ -78,23 +78,53 @@ sizeScreenScroll();
 const fullscreenButton = document.getElementById('fullscreen-button');
 const fullscreenLabel = document.getElementById('fullscreen-label');
 const fullscreenStatus = document.getElementById('fullscreen-status');
+const standaloneDisplay = window.matchMedia('(display-mode: standalone)');
+function fullscreenActive() {
+  return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function standaloneActive() {
+  return standaloneDisplay.matches || window.navigator.standalone === true;
+}
+function fullscreenHelp() {
+  const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (appleMobile) return 'Si tu navegador no permite pantalla completa, abre el juego en Safari y usa Compartir → Agregar a pantalla de inicio. Activa “Abrir como app web” si aparece y entra desde ese icono.';
+  if (window.innerWidth < 900) return 'Este navegador no permitió pantalla completa. Prueba abriendo el juego directamente en Chrome o en otro navegador compatible, y vuelve a tocar el botón.';
+  return 'El navegador no permitió pantalla completa. En Windows también puedes usar F11.';
+}
 
 function syncFullscreen() {
-  const active = Boolean(document.fullscreenElement);
-  fullscreenLabel.textContent = active ? 'Salir de pantalla completa' : 'Pantalla completa';
-  fullscreenButton.setAttribute('aria-pressed', String(active));
+  const active = fullscreenActive();
+  const standalone = standaloneActive();
+  fullscreenLabel.textContent = standalone ? 'Modo app' : active ? 'Salir de pantalla completa' : 'Pantalla completa';
+  fullscreenButton.setAttribute('aria-label', fullscreenLabel.textContent);
+  fullscreenButton.title = fullscreenLabel.textContent;
+  fullscreenButton.setAttribute('aria-pressed', String(active || standalone));
+  fullscreenButton.disabled = standalone;
   fullscreenStatus.hidden = true;
 }
 
 fullscreenButton.addEventListener('click', async () => {
   try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await document.documentElement.requestFullscreen();
+    if (standaloneActive()) return;
+    if (fullscreenActive()) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (!exit) throw new Error('Fullscreen exit unavailable');
+      await exit.call(document);
+    } else {
+      const root = document.documentElement;
+      const enter = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (!enter) throw new Error('Fullscreen unavailable');
+      await enter.call(root);
+    }
+    syncFullscreen();
   } catch {
-    fullscreenStatus.textContent = 'En Windows, también puedes usar F11 para cambiar la vista del navegador.';
+    fullscreenStatus.textContent = fullscreenHelp();
     fullscreenStatus.hidden = false;
   }
 });
 
 document.addEventListener('fullscreenchange', syncFullscreen);
+document.addEventListener('webkitfullscreenchange', () => { syncFullscreen(); sizeScreenScroll(); });
+if (standaloneDisplay.addEventListener) standaloneDisplay.addEventListener('change', syncFullscreen);
 syncFullscreen();

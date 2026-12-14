@@ -10,3 +10,10 @@ html.trivia-scroll-root,html.trivia-scroll-root body{height:100%;overflow:hidden
 .screen-scroll-controls button:last-child{background:#d5ff71;color:#1b2310;border-color:#d5ff71}
 .screen-scroll-controls button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(max-width:720px){.screen-scroll-controls{right:10px;bottom:10px}.screen-scroll-controls button{padding:8px 10px}}
+@media(max-width:720px){
+  .top{height:auto;min-height:63px;flex-wrap:wrap;gap:8px;padding-block:10px}
+  #fullscreen-button{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  #fullscreen-button[hidden]{display:none}
+  #fullscreen-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .fullscreen-status{text-align:left;line-height:1.5}
+}
