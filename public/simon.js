@@ -99,11 +99,13 @@ function createSimonBoard(onTap, tone = () => {}, canSpeak = () => true) {
     const enabled = player && !failed && progress < total && now >= playAt && now < deadline;
     const active = show ? (now<lightUntil?voiceLight:index) : performance.now() < flashUntil ? flash : -1;
     buttons.forEach((button, i) => {
+      const confusingLabels = ['Medio', 'Difícil'].includes(round.profile?.difficulty);
+      button.textContent = (confusingLabels ? ['Rojo', 'Verde', 'Amarillo', 'Azul'] : ['Azul', 'Amarillo', 'Rojo', 'Verde'])[i];
       button.disabled = !enabled;
       button.classList.toggle('lit', i === active);
     });
     const left = Math.max(0, Math.ceil((deadline - now) / 1000));
-    rule.textContent=(round.profile?.difficulty ?? 'Medio')+' · '+(round.profile?.voiceChance ? 'Sigue las LUCES. La voz intenta confundirte.':'Mira las luces y repítelas en el mismo orden.');
+    rule.textContent=(round.profile?.difficulty ?? 'Medio')+' · '+(round.profile?.voiceChance ? 'Sigue los COLORES del botón. La voz y los textos intentan confundirte.':'Mira las luces y repítelas en el mismo orden.');
     status.textContent = now < showAt ? `Ronda ${total - 1} · Prepárate`
       : show ? `Ronda ${total - 1} · Mira la secuencia`
       : failed ? 'Fallaste la secuencia'
