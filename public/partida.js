@@ -531,7 +531,7 @@ function renderGame(room) {
       }
     }
     const seconds = Math.max(0, Math.ceil((game.ends - (phase==='duel_instructions'?game.serverTime:now)) / 1000));
-    el('game-clock').textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+    el('game-clock').textContent = game.timerMode === 'map' ? 'Sin límite' : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
     const timed = ['question', 'steal', 'steal_answer', 'duel_ready', 'duel'].includes(phase);
     el('turn-clock').hidden = !timed;
     if (timed && game.duel?.type === 'simon' && phase === 'duel') el('turn-clock').hidden = true;

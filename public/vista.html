@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="pantalla.css?v=2">
 <script defer src="pantalla.js?v=3"></script>
 <script defer src="tablero.js?v=6"></script>
-<script defer src="juego.js?v=16"></script>
+<script defer src="juego.js?v=18"></script>
 </head>
 <body>
 <header class="top">
@@ -53,6 +53,13 @@
         </div>
         <p class="hint">Clásico: un teléfono por equipo. Con capitán: los compañeros votan desde sus teléfonos y el capitán decide.</p>
       </fieldset>
+      <fieldset><legend>Modo de juego</legend>
+        <div class="durations">
+          <label><input type="radio" name="gameMode" value="normal" checked><span>Normal</span></label>
+          <label><input type="radio" name="gameMode" value="interactive"><span>Interactivo</span></label>
+        </div>
+        <p class="hint">Interactivo: más imágenes, audios, videos y minijuegos, combinados con preguntas de texto. Usa las pistas disponibles en las categorías y dificultad elegidas.</p>
+      </fieldset>
       <fieldset><legend>Duración de la partida</legend>
         <div class="durations">
           <label><input type="radio" name="duration" value="15"><span>15 min</span></label>
@@ -61,6 +68,13 @@
           <label><input type="radio" name="duration" value="custom"><span>Otra</span></label>
         </div>
         <label class="custom" id="custom" hidden>Minutos <input id="minutes" type="number" min="5" max="180" value="30" required disabled></label>
+      </fieldset>
+      <fieldset><legend>Cómo termina la partida</legend>
+        <div class="durations">
+          <label><input type="radio" name="timerMode" value="timed" checked><span>Con límite de tiempo</span></label>
+          <label><input type="radio" name="timerMode" value="map"><span>Sin límite · Hasta la meta</span></label>
+        </div>
+        <p class="hint">Con límite: termina al agotarse el tiempo o llegar a la meta. Sin límite: los minutos elegidos solo calculan el tamaño del mapa; gana quien llegue a la meta. Las preguntas y minijuegos conservan su tiempo para responder.</p>
       </fieldset>
       <fieldset><legend>Dificultad</legend><div class="durations">
         <label><input type="radio" name="difficulty" value="Todos" checked><span>Mezclada</span></label>

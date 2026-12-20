@@ -58,7 +58,7 @@ function renderGamePause(state){
   }
   if(paused){
     const seconds=Math.max(0,Math.ceil((game.ends-game.serverTime)/1000));
-    document.getElementById('game-clock').textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+    document.getElementById('game-clock').textContent=game.timerMode==='map'?'Sin límite':Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
   }
   return paused;
 }

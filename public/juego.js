@@ -41,6 +41,7 @@ let previewMysteries = [];
 let previewDuels = [];
 let randomLayoutSeed;
 let previewSeed;
+let previewGameMode;
 let previewShape = '';
 
 function shuffleBoardPreview() {
@@ -67,7 +68,9 @@ function updateBoardPreview() {
   if (!Number.isInteger(minutes) || minutes < 5 || minutes > 180) return;
   const size = triviaBoardSize(minutes);
   const seed = random ? randomLayoutSeed : null;
-  if (tiles.length === size && previewSeed === seed) return;
+  const gameMode = setup.elements.gameMode.value;
+  if (tiles.length === size && previewSeed === seed && previewGameMode === gameMode) return;
+  previewGameMode = gameMode;
   const layout = triviaBoardLayout(size, seed);
   const { cells, heights, tileWidth, tileWidths } = layout;
   byId('board-size').textContent = `${size} casillas · ${layout.name}`;
@@ -76,7 +79,7 @@ function updateBoardPreview() {
   board.style.setProperty('--circuit-tile', `${tileWidth}%`);
   board.style.setProperty('--tile-icon-scale', Math.min(1, tileWidth / 6));
   previewMysteries = triviaMysteryCells(size);
-  const duelCount = Math.max(1, Math.floor(size / 12));
+  const duelCount = Math.max(1, Math.floor(size / (gameMode === 'interactive' ? 6 : 12)));
   previewDuels = Array.from({ length: duelCount }, (_, i) => {
     let cell = Math.round((i + 1) * (size - 1) / (duelCount + 1));
     while (previewMysteries.includes(cell)) cell++;
@@ -244,6 +247,8 @@ setup.addEventListener('submit', async (event) => {
         participation: setup.elements.participation.value,
         minutes,
         difficulty: setup.elements.difficulty.value,
+        gameMode: setup.elements.gameMode.value,
+        timerMode: setup.elements.timerMode.value,
         categories: selected.map(({ name }) => name),
         layout: setup.elements.layout.value,
         layoutSeed: setup.elements.layout.value === 'random' ? randomLayoutSeed : undefined,

@@ -33,7 +33,7 @@ function triviaNewGame(array $room, int $now): array
         static fn (int $slot): int => (int) round($slot * $goal / ($mysteryCount + 1)),
         range(1, $mysteryCount)
     );
-    $duels = triviaDuelCells($size, $mysteries);
+    $duels = triviaDuelCells($size, $mysteries, $room['gameMode'] ?? 'normal');
     for ($i = 1; $i <= $goal; $i++) {
         if (in_array($i, $duels, true)) {
             $board[] = 'Duelo';
@@ -52,6 +52,8 @@ function triviaNewGame(array $room, int $now): array
         'layoutSeed' => $room['layoutSeed'] ?? null,
         'used' => [],
         'difficulty' => $room['difficulty'] ?? 'Todos',
+        'gameMode' => $room['gameMode'] ?? 'normal',
+        'timerMode' => $room['timerMode'] ?? 'timed',
         'turn' => 0,
         'version' => 1,
         'phase' => 'countdown',
@@ -138,7 +140,7 @@ function triviaSetPaused(array &$game, bool $paused, int $wall): void
 function triviaAdvanceClock(array &$game, int $now, array $teams): bool
 {
     if(isset($game['pausedAt']))return false;
-    if ($game['phase'] === 'roll' && $now >= $game['ends']) {
+    if ($game['phase'] === 'roll' && ($game['timerMode'] ?? 'timed') === 'timed' && $now >= $game['ends']) {
         triviaFinish($game, $now);
         return true;
     }
@@ -250,7 +252,7 @@ function triviaAdvanceClock(array &$game, int $now, array $teams): bool
                 $game['winners'] = isset($game['duel']['winner']) ? [$game['duel']['winner']] : $game['duel']['teams'];
                 break;
             }
-            if ($now >= $game['ends'] || max($game['positions']) === triviaGoal($game)) {
+            if ((($game['timerMode'] ?? 'timed') === 'timed' && $now >= $game['ends']) || max($game['positions']) === triviaGoal($game)) {
                 triviaFinish($game, $now);
                 break;
             }
@@ -279,12 +281,12 @@ function triviaMystery(array &$game, string $team, string $name, string $effect,
             $message = "$name tendrá 5 segundos en su próxima pregunta.";
             break;
         case 'avance':
-            $game['positions'][$team] = min(triviaGoal($game), $position + 1);
-            $message = "$name avanza una casilla.";
+            $game['positions'][$team] = min(triviaGoal($game), ($game['movement']['from'] ?? $position) + 1);
+            $message = "$name avanza una casilla desde su posición antes de tirar el dado.";
             break;
         case 'retroceso':
-            $game['positions'][$team] = max(0, $position - 1);
-            $message = "$name retrocede una casilla.";
+            $game['positions'][$team] = max(0, ($game['movement']['from'] ?? $position) - 1);
+            $message = "$name retrocede una casilla desde su posición antes de tirar el dado.";
             break;
         case 'cambio':
             $ahead = array_filter($game['positions'], static fn (int $other) => $other > $position);
@@ -323,6 +325,22 @@ function triviaQuestionPool(string $category,string $difficulty='Todos'): array
     return $pool;
 }
 
+// Favor available media without replaying questions already used in this match.
+function triviaInteractiveQuestionIds(array $pool, array $identities, array $usedIds): array
+{
+    $groups = []; $text = [];
+    foreach ($identities as $id => $key) {
+        if (in_array($id, $usedIds, true)) continue;
+        $entry = $pool[$key];
+        $type = !empty($entry[5]['src']) ? ($entry[5]['type'] ?? 'texto')
+            : (array_filter($entry[6] ?? []) ? 'image' : 'texto');
+        if (in_array($type, ['image', 'audio', 'video'], true)) $groups[$type][] = $id;
+        else $text[] = $id;
+    }
+    if ($groups && (!$text || random_int(1, 4) <= 3)) return $groups[array_rand($groups)];
+    return $text ?: array_keys($identities);
+}
+
 function triviaDrawQuestion(array &$game,string $category,?string $rotationDirectory=null): array
 {
     $pool=triviaQuestionPool($category,$game['difficulty']??'Todos');
@@ -334,7 +352,11 @@ function triviaDrawQuestion(array &$game,string $category,?string $rotationDirec
     foreach($game['used'][$category]??[] as $key)if(isset($pool[$key]))$usedIds[]=triviaQuestionIdentity($pool[$key]);
     $usedIds=array_values(array_unique($usedIds));
     if(!array_diff($allIds,$usedIds)){$usedIds=[];$game['used'][$category]=[];}
-    $chosen=triviaQuestionChoice($category,$allIds,$usedIds,$rotationDirectory);
+    $drawIds = $allIds;
+    if (($game['gameMode'] ?? 'normal') === 'interactive') {
+        $drawIds = triviaInteractiveQuestionIds($pool, $identities, $usedIds);
+    }
+    $chosen=triviaQuestionChoice($category,$drawIds,$usedIds,$rotationDirectory);
     $index=$identities[$chosen];
     $game['usedQuestionIds'][$category]=[...$usedIds,$chosen];
     $game['used'][$category][]=$index;
@@ -397,6 +419,7 @@ function triviaGameView(array $game, ?string $secret, bool $isHost, bool $canVot
         'board' => $game['board'],
         'duel' => triviaDuelView($game, $secret),
         'layoutSeed' => $game['layoutSeed'] ?? null,
+        'timerMode' => $game['timerMode'] ?? 'timed',
         'ends' => $game['ends'] + ($phase==='duel_instructions'?max(0,triviaGameNow($game,(int)(microtime(true)*1000))-($game['duel']['instructionsAt']??triviaGameNow($game,(int)(microtime(true)*1000)))):0),
         'deadline' => $game['deadline'],
         'serverTime' => triviaGameNow($game,(int)(microtime(true)*1000)),

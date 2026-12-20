@@ -14,9 +14,9 @@ require __DIR__.'/duel-runner.php';
 const TRIVIA_PLANET_TIME = 15000;
 const TRIVIA_PLANET_TARGET = 100;
 
-function triviaDuelCells(int $size, array $mysteries): array
+function triviaDuelCells(int $size, array $mysteries, string $gameMode = 'normal'): array
 {
-    $count = max(1, intdiv($size, 12));
+    $count = max(1, intdiv($size, $gameMode === 'interactive' ? 6 : 12));
     $cells = [];
     for ($i = 1; $i <= $count; $i++) {
         $cell = (int) round($i * ($size - 1) / ($count + 1));
@@ -189,6 +189,21 @@ function triviaDuelView(array $game, ?string $secret): ?array
             'mode'=>$duel['runner']['track']['mode']??null,
             'difficulty'=>$duel['simon']['profile']['difficulty']??$game['difficulty']??'Todos',
         ]];
+    }
+    // Read-only boards for the shared screen and spectators, never full solutions.
+    if (!$player && $game['phase'] === 'duel') {
+        $view['spectatorBoards'] = array_map(static function ($team) use ($duel, $view): array {
+            return match ($view['type']) {
+                'hangman' => ['hangman' => triviaHangmanView($duel['hangman'], $duel['guessed'][$team])],
+                'jigsaw' => ['jigsaw' => array_replace($duel['jigsaw'], ['pieces' => $duel['boards'][$team]])],
+                'words' => ['words' => $duel['words'], 'foundWords' => $duel['found'][$team], 'lines' => $duel['lines'][$team] ?? []],
+                'differences' => ['marks' => array_map(static function ($index) use ($duel): array {
+                    [$x, $y, $w, $h] = triviaDuelPuzzles()[$duel['puzzle']]['spots'][$index];
+                    return [$x + $w / 2, $y + $h / 2];
+                }, $duel['found'][$team])],
+                default => [],
+            };
+        }, $duel['teams']);
     }
     if ($view['type'] === 'runner') {
         return $view + ['runner'=>['track'=>$duel['runner']['track'],'start'=>$duel['runner']['start'],

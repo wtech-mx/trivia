@@ -244,7 +244,54 @@ function makeDuelImage(src, index, onTap = sendDuelTap) {
   return button;
 }
 
+
+let spectatorDuelKey;
+let spectatorDuelCards = [];
+function renderSpectatorDuel(state) {
+  let container = el('duel-spectators');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'duel-spectators';
+    container.className = 'duel-spectators';
+    el('duel-panel').append(container);
+  }
+  const duel = state.game.duel;
+  const visible = state.game.phase === 'duel' && ['words', 'jigsaw', 'hangman', 'differences'].includes(duel?.type) && duel.spectatorBoards;
+  container.hidden = !visible;
+  if (!visible) { spectatorDuelKey = null; spectatorDuelCards = []; container.replaceChildren(); return; }
+  const key = duel.puzzle + ':' + duel.type + ':' + duel.teams.join(',');
+  if (spectatorDuelKey !== key) {
+    spectatorDuelKey = key;
+    spectatorDuelCards = duel.spectatorBoards.map((data, index) => {
+      const card = document.createElement('section'); card.className = 'duel-spectator-card';
+      const title = document.createElement('h3');
+      const player = state.teams[duel.teams[index]];
+      title.append(pieceBadge(player.piece), document.createTextNode(player.name));
+      card.append(title);
+      let board;
+      if (data.jigsaw) { board = createJigsawBoard(data.jigsaw, () => {}); card.append(...board.nodes); }
+      if (data.hangman) { board = createHangmanBoard(() => {}); card.append(board.node); board.node.querySelector('.hangman-keys').hidden = true; }
+      if (data.words) { board = createWordBoard(data.words, () => {}); card.append(...board.nodes); }
+      if (data.marks) {
+        const picture = makeDuelImage(duel.images[1], 1, () => {}); picture.disabled = true; card.append(picture); board = { picture };
+      }
+      return {card, board};
+    });
+    container.replaceChildren(...spectatorDuelCards.map(item => item.card));
+  }
+  duel.spectatorBoards.forEach((data, index) => {
+    const {board} = spectatorDuelCards[index];
+    if (data.jigsaw) board.update(data.jigsaw.pieces, false);
+    if (data.hangman) board.update(data.hangman, false);
+    if (data.words) board.update(data.foundWords, data.lines, false);
+    if (data.marks) board.picture.querySelector('.duel-marks').replaceChildren(...data.marks.map(([x,y]) => {
+      const mark = document.createElement('i'); mark.style.left = `${x/10}%`; mark.style.top = `${y/6}%`; return mark;
+    }));
+  });
+}
+
 function renderDuel(room) {
+  renderSpectatorDuel(room);
   if(renderDuelBriefing(room)){el('duel-panel').hidden=true;return;}
   const { game } = room;
   const { duel, phase } = game;
@@ -299,7 +346,7 @@ function renderDuel(room) {
     }
     duelPlanetRace.update(game);
   }
-  images.hidden = !playing || !duel.images;
+  images.hidden = !playing || !duel.images || Boolean(duel.spectatorBoards);
   hangman.hidden = !playing || !duel.hangman;
   if (!hangman.hidden) {
     if (!duelHangmanBoard) {
@@ -326,7 +373,7 @@ function renderDuel(room) {
   }
   for (const button of images.children) button.disabled = !duel.canTap;
   if (!playing) el('duel-feedback').textContent = '';
-  const scoreKey = JSON.stringify([duel.teams, duel.scores, duel.total, duel.remaining, duel.progress]);
+  const scoreKey = JSON.stringify([duel.teams, duel.scores, duel.total, duel.remaining, duel.progress, duel.simon?.failed]);
   el('duel-score').hidden = ['planet','runner'].includes(duel.type);
   el('duel-score').classList.toggle('maze-scores', duel.type === 'maze');
   if (duel.type !== 'planet' && scoreKey !== shownDuelScores) {
@@ -338,7 +385,7 @@ function renderDuel(room) {
       const name = document.createElement('strong');
       name.textContent = player.name;
       const value = document.createElement('span');
-      value.textContent = duel.type === 'maze' ? `${duel.progress?.[index] ?? 0}% · ${duel.remaining[index]} pasos al portal` : `${duel.scores[index]}/${duel.total}`;
+      value.textContent = duel.type === 'maze' ? `${duel.progress?.[index] ?? 0}% · ${duel.remaining[index]} pasos al portal` : `${duel.scores[index]}/${duel.total}${duel.type === 'simon' ? (duel.simon?.failed[index] ? ' · Falló' : duel.scores[index] === duel.total ? ' · ¡Correcto!' : ' · Repitiendo') : ''}`;
       row.append(pieceBadge(player.piece), name, value);
       return row;
     }));
