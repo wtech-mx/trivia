@@ -99,3 +99,20 @@ dialog h2{margin-bottom:20px}dialog .start{margin-top:22px}
 @media(max-width:720px){.top,.layout{width:calc(100% - 24px)}.top{height:63px}.layout{grid-template-columns:minmax(0,1fr)}.arena{min-height:390px}.arena-copy{left:20px;top:24px}.arena-foot{inset:auto 13px 13px}.scene{inset:12% 0 9%}.grid{width:min(95%,450px)}.die{width:42px;right:8%;top:10%}.die-face{padding:8px;border-radius:11px}.die i{width:6px}.setup{padding:23px 16px 25px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+
+/* Ajuste para navegadores de Smart TV y pantallas grandes. */
+@media (min-width: 1400px) {
+  .top,.layout { width: min(1760px, calc(100% - 64px)); }
+  .layout { grid-template-columns: minmax(0, 1.72fr) minmax(460px, .78fr); gap: 24px; align-items: start; }
+  .arena { min-height: min(820px, calc(100vh - 150px)); }
+  .scene { inset: 12% 0 7%; }
+  .grid { width: min(96%, 1040px); top: 57%; }
+  .grid .tile { width: max(var(--circuit-tile, 6%), 2.55%); }
+  .grid .floating-face { font-size: clamp(18px, 2vw, 32px); }
+  .setup { max-height: calc(100vh - 150px); overflow-y: auto; scrollbar-width: thin; }
+  .die { width: 82px; right: 6%; top: 9%; }
+}
+@media (min-width: 1900px) {
+  .grid .tile { width: max(var(--circuit-tile, 6%), 2.8%); }
+  .arena { min-height: min(900px, calc(100vh - 140px)); }
+}
