@@ -232,6 +232,7 @@ function drawTeams(game, teams, animate = true) {
     const destination = tiles[target].getBoundingClientRect();
     const marker = document.createElement('div');
     marker.className = 'motion-marker';
+    if (new Date().getMonth() === 11) marker.classList.add(target < from ? 'christmas-reverse' : 'christmas-advance');
     marker.style.width = `${100 * movingPieceWidth(destination.width) / stage.width}%`;
     marker.style.left = `${100 * (destination.left - stage.left + destination.width / 2) / stage.width}%`;
     marker.style.top = `${100 * (destination.top - stage.top + destination.height * .28) / stage.height}%`;
@@ -516,6 +517,7 @@ function renderGame(room) {
   if (isHost) el('game-map').hidden = !showMap;
   else updatePhoneMap(room);
   el('game').classList.toggle('question-focus', focused);
+  el('game').classList.toggle('christmas-question', new Date().getMonth() === 11);
   el('game').classList.toggle('board-focus', showMap);
   el('game').classList.toggle('clue-focus', Boolean(game.clue));
   el('start-countdown').hidden = !starting;

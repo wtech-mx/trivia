@@ -33,3 +33,24 @@
 .mystery-lab-result{animation:lab-result-in .5s ease-out both}
 .mystery-lab-card.is-revealed{border-color:var(--effect,#ffd88d);box-shadow:0 0 32px #ffd88d66}
 @keyframes lab-result-in{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.movement-lab-track{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;align-items:center;margin:18px 0 28px;padding:28px 14px;border-radius:18px;background:linear-gradient(180deg,#17334d,#0c1d31);overflow:hidden}
+.movement-lab-track i{display:grid;place-items:center;min-height:62px;border:2px solid #c9eaff;border-radius:14px;background:#d94b62;font-style:normal;font-size:32px;box-shadow:0 7px 0 #5d263a}
+.movement-lab-track i:not(:first-child):not(:last-child){background:#2da875;box-shadow:0 7px 0 #17553d}
+.movement-lab-track i:last-child{background:#d5ff71;box-shadow:0 7px 0 #648d2d}
+.movement-lab-track.lab-move-advance i:first-child{animation:lab-sleigh-move 1.8s cubic-bezier(.2,.8,.2,1) both}
+.movement-lab-track.lab-move-reverse i:first-child{animation:lab-kick-move 1.8s cubic-bezier(.2,.8,.2,1) both}
+.movement-lab-track.lab-move-advance:before{content:'🦌🛷  ❄  ❄';position:absolute;animation:lab-sleigh-follow 1.8s ease-in-out both;font-size:34px}
+.movement-lab-track.lab-move-reverse:before{content:'🦌  💨';position:absolute;animation:lab-kick-follow 1.8s ease-in-out both;font-size:34px}
+@keyframes lab-sleigh-move{0%{translate:0 0;scale:1}100%{translate:calc(500% + 70px) -18px;scale:.85}}
+@keyframes lab-kick-move{0%{translate:calc(500% + 70px) 0;rotate:0}100%{translate:0 -45px;rotate:-22deg}}
+@keyframes lab-sleigh-follow{0%{translate:0 -45px;opacity:0}100%{translate:calc(500% + 35px) -55px;opacity:1}}
+@keyframes lab-kick-follow{0%{translate:calc(500% + 35px) -35px;opacity:0}100%{translate:-25px -25px;opacity:1}}
+
+/* Secuencia sincronizada: ficha -> trineo -> recorrido / reno -> patada -> vuelo. */
+.movement-lab-track.lab-move-advance:before{transform:none}
+.movement-lab-track.lab-move-advance i:first-child{animation:lab-rider-advance 1.8s cubic-bezier(.2,.8,.2,1) both}
+.movement-lab-track.lab-move-reverse:before{transform:none}
+.movement-lab-track.lab-move-reverse i:first-child{animation:lab-rider-fly 1.8s cubic-bezier(.12,.8,.2,1) both}
+@keyframes lab-rider-advance{0%{translate:0 0;scale:1;rotate:0}18%{translate:0 -42px;scale:.82;rotate:-8deg}32%{translate:0 -34px;scale:.78;rotate:0}100%{translate:calc(500% + 70px) -52px;scale:.72;rotate:5deg}}
+@keyframes lab-rider-fly{0%{translate:calc(500% + 70px) 0;scale:1;rotate:0}16%{translate:calc(500% + 45px) -4px;scale:1.05;rotate:-8deg}28%{translate:calc(500% + 18px) -42px;scale:1.1;rotate:-24deg}100%{translate:0 -72px;scale:.62;rotate:-420deg}}

@@ -1,3 +1,6 @@
+const movementLabButton=document.getElementById('lab-movement-preview');
+const movementLabTrack=document.getElementById('lab-movement-track');
+movementLabButton?.addEventListener('click',()=>{const reverse=document.getElementById('lab-movement-type').value==='reverse';movementLabTrack.classList.remove('lab-move-advance','lab-move-reverse');void movementLabTrack.offsetWidth;movementLabTrack.classList.add(reverse?'lab-move-reverse':'lab-move-advance');});
 const mysteryLabData={pista:['Una ayuda','En tu próxima pregunta se elimina una opción incorrecta.'],reloj:['Tiempo de presión','Tu próxima pregunta tendrá solo 5 segundos.'],avance:['Avanza una casilla','El efecto se calcula desde tu casilla anterior.'],retroceso:['Retrocede una casilla','El efecto se calcula desde tu casilla anterior.'],cambio:['Intercambio','Cambias tu lugar con el equipo que va adelante.']};
 const mysteryLabButton=document.getElementById('lab-mystery-preview');
 const mysteryLabCard=document.getElementById('lab-mystery-preview-card');

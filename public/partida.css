@@ -211,3 +211,35 @@
 .mystery-reveal .mystery-emblem:after{content:"✦  ✧  ✦";position:absolute;z-index:4;color:#fff4ad;font-size:22px;letter-spacing:7px;opacity:0;animation:gift-spark .7s 1s ease-out both}
 @keyframes gift-open{0%{transform:scale(.35) rotate(-12deg);opacity:0}30%{transform:scale(1.08) rotate(4deg);opacity:1}68%{transform:scale(1) rotate(0);opacity:1}100%{transform:scale(1.5) rotate(8deg);opacity:0}}
 @keyframes gift-spark{0%{transform:scale(.4);opacity:0}45%{transform:scale(1.4);opacity:1}100%{transform:scale(1.8);opacity:0}}
+/* December movement effects: Santa's sleigh forward and reindeer kick backward. */
+.christmas-advance:before{content:"🦌🛷";position:absolute;z-index:4;left:-120%;top:-125%;font-size:clamp(24px,4vw,52px);white-space:nowrap;filter:drop-shadow(0 5px 3px #071426);animation:sleigh-bounce .55s ease-in-out infinite alternate}
+.christmas-advance:after{content:"❄  ❄  ❄";position:absolute;z-index:5;left:-30%;top:-80%;color:#e9faff;font-size:16px;letter-spacing:7px;animation:snow-trail .8s linear infinite}
+.christmas-reverse:before{content:"🦌";position:absolute;z-index:5;left:-105%;top:-55%;font-size:clamp(26px,4vw,53px);filter:drop-shadow(0 5px 3px #071426);animation:reindeer-kick .55s ease-in-out infinite alternate}
+.christmas-reverse:after{content:"💨";position:absolute;z-index:4;right:-120%;top:-25%;font-size:clamp(20px,3vw,42px);animation:fly-puff .45s ease-out infinite alternate}
+@keyframes sleigh-bounce{from{transform:translateY(8px) rotate(-4deg)}to{transform:translateY(-8px) rotate(4deg)}}
+@keyframes snow-trail{from{transform:translateX(18px);opacity:.2}to{transform:translateX(-24px);opacity:1}}
+@keyframes reindeer-kick{from{transform:rotate(-8deg) translateY(5px)}to{transform:rotate(10deg) translateY(-7px)}}
+@keyframes fly-puff{from{transform:scale(.6);opacity:.25}to{transform:scale(1.25);opacity:1}}
+.motion-marker.christmas-advance:before{transform:none}
+.motion-marker.christmas-advance .piece{animation:board-rider-up .55s .05s ease-out both}
+.motion-marker.christmas-reverse:before{transform:none}
+.motion-marker.christmas-reverse .piece{animation:board-rider-fly .8s ease-in both}
+@keyframes board-rider-up{0%{translate:0 0;scale:1}38%{translate:0 -28px;scale:.78}100%{translate:0 -21px;scale:.75}}
+@keyframes board-rider-fly{0%{translate:0 0;rotate:0;scale:1}22%{translate:7px -10px;rotate:-18deg;scale:1.1}100%{translate:35px -34px;rotate:-300deg;scale:.65}}
+/* Preguntas navideñas de diciembre. */
+.christmas-question #game-panel{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#263e5b 0,#171d31 58%,#111322 100%);border-color:#31577b}
+.christmas-question #game-panel:before{content:"✦   ❄   ✧   ❄   ✦";position:absolute;top:12px;left:50%;translate:-50% 0;color:#ffe58a;letter-spacing:18px;opacity:.75;white-space:nowrap;text-shadow:0 0 12px #ffd86b;pointer-events:none}
+.christmas-question #game-title{color:#f7f3ff;text-shadow:0 0 18px #9fdcff55}
+.christmas-question #game-category{color:#9eeaff}
+.christmas-question #game-question{color:#fffaf2}
+.christmas-question .answer{position:relative;background:linear-gradient(135deg,#293b54,#20253b);border:2px solid #5d8db1;box-shadow:0 4px 0 #142238,0 0 12px #5aa9c833;color:#fffaf2}
+.christmas-question .answer:nth-child(2n){background:linear-gradient(135deg,#493449,#2b2237);border-color:#bc7090;box-shadow:0 4px 0 #321b2e}
+.christmas-question .answer:hover:enabled,.christmas-question .answer:focus-visible{background:#346078;border-color:#d5ff71;transform:translateY(-2px)}
+.christmas-question #turn-clock{color:#ffe58a;border-color:#a77936;background:#30283a}
+.christmas-question .phone-alert{background:#d5ff71;box-shadow:0 0 28px #d5ff7166}
+.christmas-question .answer.discarded{opacity:.45;filter:saturate(.5)}
+.christmas-question #game-die{background:linear-gradient(145deg,#fff0b0 0%,#e45b62 38%,#a51f3c 100%);color:#fff7d6;border:3px solid #ffe58a;box-shadow:7px 8px 0 #7a1e38,13px 14px 0 #43162d,0 0 34px #ffd86baa;text-shadow:0 0 12px #fff1a8;transform:rotate(-8deg)}
+.christmas-question #game-die:before{content:"";position:absolute;inset:8%;border:2px solid #fff2b0;border-radius:18%;opacity:.5;pointer-events:none}
+.christmas-question #game-die i{background:#fff7d6;box-shadow:0 0 7px #fff1a8}
+.christmas-question #game-die.rolling{animation:christmas-dice-roll .52s ease-in-out}
+@keyframes christmas-dice-roll{50%{transform:translateY(-30px) rotate(190deg) scale(.88);filter:drop-shadow(0 0 26px #ffd86b)}100%{transform:rotate(352deg)}}
