@@ -25,3 +25,9 @@
 .runner-3d-hint span{font-size:11px;color:#e6def6}
 .runner-3d-hint[data-kind=jump]{color:#ffe392}.runner-3d-hint[data-kind=duck]{color:#a0eeff}.runner-3d-hint[data-kind=block]{color:#ffc1da}
 .runner-card.runner-hit .runner-viewport{outline:3px solid #ff6287;outline-offset:-3px}
+
+.christmas-runner{border-radius:20px;padding:10px;background:radial-gradient(ellipse at 50% 0,#244c68,#111b32 72%);box-shadow:0 0 28px #8fdfff33}
+.christmas-runner:before{content:"🎄  ✦  ❄  🦌  ❄  ✦  🎁";display:block;text-align:center;color:#ffe58a;letter-spacing:8px;font-size:clamp(16px,3vw,25px);padding:4px;animation:runner-lights 2s ease-in-out infinite alternate}
+.christmas-runner .runner-3d-hint{border-color:#e3bb6b;background:#203a51e8;color:#ffe58a}
+.christmas-runner .runner-controls button{background:linear-gradient(145deg,#6d3249,#302039);border-color:#d58a8b;color:#fff0b0;box-shadow:0 4px 0 #3d1a2d}
+@keyframes runner-lights{from{filter:brightness(.85);opacity:.72}to{filter:brightness(1.35);opacity:1}}

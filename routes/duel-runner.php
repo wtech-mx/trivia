@@ -34,7 +34,7 @@ function triviaRunnerTrack(string $difficulty, string $mode = 'race'): array
         $rows[]=['at'=>60+$i*($mode==='rift'?780:480)/($count-1),'obstacles'=>$obstacles,'pattern'=>$pattern];
     }
     return ['id'=>bin2hex(random_bytes(8)),'difficulty'=>$level,'mode'=>$mode,'finish'=>$mode==='rift'?900:600,'speed'=>TRIVIA_RUNNER_SPEED,
-        'cameraSpeed'=>match($level){'Fácil'=>22,'Difícil'=>23.5,default=>23},'lead'=>match($level){'Fácil'=>72,'Difícil'=>42,default=>54},'rows'=>$rows];
+        'theme'=>date('n')===12?'christmas':'classic','cameraSpeed'=>match($level){'Fácil'=>22,'Difícil'=>23.5,default=>23},'lead'=>match($level){'Fácil'=>72,'Difícil'=>42,default=>54},'rows'=>$rows];
 }
 
 function triviaRunnerPlayer(int $start): array

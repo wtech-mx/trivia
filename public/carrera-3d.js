@@ -11,8 +11,9 @@ export function createRunner3DScene(canvas, track, skin = 'nova') {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.25;
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#a9bbec');
-  scene.fog = new THREE.Fog('#a9bbec', 25, 65);
+  const christmas = true;
+  scene.background = new THREE.Color(christmas ? '#173b56' : '#a9bbec');
+  scene.fog = new THREE.Fog(christmas ? '#173b56' : '#a9bbec', 25, 65);
   const camera = new THREE.PerspectiveCamera(55, 420/540, .1, 100);
   camera.position.set(0, 4.2, 7.5);
   camera.lookAt(0, 1.1, -11);
@@ -95,7 +96,16 @@ export function createRunner3DScene(canvas, track, skin = 'nova') {
     const group=new THREE.Group();scene.add(group);
     for(const obstacle of row.obstacles) {
       const local=new THREE.Group();local.position.x=(obstacle.lane-1)*runnerWorld.lane;group.add(local);shadow(local,0,0);
-      if(obstacle.type==='block') {
+"      if(christmas){
+        if(obstacle.type==='jump'){
+          mesh(local,'cylinder','#258a5a',0,.72,0,.72,.18,.72);mesh(local,'cone','#36b96f',0,1.45,0,.62,.9,.62);mesh(local,'cone','#23834f',0,2.08,0,.43,.82,.43);mesh(local,'ball','#ffcf58',0,2.65,0,.16,.16,.16);
+          for(const x of [-.34,.34])mesh(local,'ball','#f15a6f',x,1.25,0,.1,.1,.1);
+        }else if(obstacle.type==='duck'){
+          mesh(local,'ball','#ad7651',0,1.25,0,.58,.48,.5);mesh(local,'cone','#b87951',0,1.85,0,.28,.65,.28);mesh(local,'cylinder','#7b442f',-.25,2.1,0,.06,.45,.06);mesh(local,'cylinder','#7b442f',.25,2.1,0,.06,.45,.06);
+        }else{
+          mesh(local,'box','#d74c63',0,.72,0,.78,1.05,.78);mesh(local,'box','#ffe27a',0,.72,.4,.16,1.08,.05);mesh(local,'box','#ffe27a',0,.72,-.4,.16,1.08,.05);mesh(local,'box','#ff9f58',0,1.35,0,.9,.12,.9);
+        }
+      }else if(obstacle.type==='block') {"
         for(const side of [-1,1]) {
           const x=side*.39;
           mesh(local,'cylinder','#e75690',x,.79,0,.39,1.58,.39);

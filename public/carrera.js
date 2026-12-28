@@ -76,7 +76,7 @@ function drawRunnerCharacter(ctx,skin,x,ground,state,now,reduced=false) {
 }
 
 function createRunnerBoard(track,names,skins,own,onInput) {
-  const node=document.createElement('div');node.className='runner-game';node.tabIndex=0;
+  const node=document.createElement('div');node.className='runner-game'+(new Date().getMonth()===11?' christmas-runner':'');node.tabIndex=0;
   const guide=document.createElement('p');guide.className='runner-guide';guide.hidden=true;guide.textContent='CONTROLES INVERTIDOS · ↑ Agacharse · ↓ Brincar · ← Ir a la derecha · → Ir a la izquierda';
   const raceClock=document.createElement('strong');raceClock.className='runner-clock';
   const maps=document.createElement('div');maps.className='runner-tracks';
@@ -233,6 +233,7 @@ function drawRunnerScene(ctx,track,player,now) {
   }
   const finishAhead=track.finish-player.progress;
   if(track.mode!=='rift' && finishAhead<100){const p=project(finishAhead);for(let x=0;x<12;x++)for(let y=0;y<2;y++){ctx.fillStyle=(x+y)%2?'#eef5ff':'#202a3e';ctx.fillRect(210-192*p.scale+x*32*p.scale,p.y-y*10*p.scale,32*p.scale,10*p.scale);}ctx.fillStyle='#d5ff8c';ctx.font='800 17px system-ui';ctx.textAlign='center';ctx.fillText('META',210,p.y-22*p.scale);}
+  const christmas = true;
   const rows=runnerVisibleRows(track,player.progress);
   for(const row of rows){
     const alpha=row.ahead<0?Math.max(0,1+row.ahead/10):Math.min(1,.6+(100-row.ahead)/100);
@@ -240,7 +241,11 @@ function drawRunnerScene(ctx,track,player,now) {
       const p=project(row.at-camera,obstacle.lane);
       ctx.save();ctx.globalAlpha=alpha;ctx.translate(p.x,p.y);ctx.scale(p.scale,p.scale);
       ctx.fillStyle='#03081770';ctx.beginPath();ctx.ellipse(5,4,49,13,0,0,Math.PI*2);ctx.fill();
-      if(obstacle.type==='jump'){
+      if(christmas){
+        const gift=obstacle.type==='jump'?'🎄':obstacle.type==='duck'?'🦌':'🎁';
+        ctx.font='72px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#ffd86b';ctx.shadowBlur=18;ctx.fillText(gift,0,-38);ctx.shadowBlur=0;
+        ctx.font='800 14px system-ui';ctx.fillStyle='#fff4b0';ctx.fillText(obstacle.type==='jump'?'BRINCA':obstacle.type==='duck'?'AGÁCHATE':'ESQUIVA',0,27);
+      }else if(obstacle.type==='jump'){
         box(-43,0,10,54,7,'#d18a20','#ffe0a2','#654818');box(33,0,10,54,7,'#d18a20','#ffe0a2','#654818');
         box(-46,-18,92,27,9,'#f6b740','#ffdf86','#8c591e');
         for(let i=0;i<4;i++)polygon([[-40+i*23,-42],[-30+i*23,-42],[-37+i*23,-24],[-47+i*23,-24]],'#fff2bf');
