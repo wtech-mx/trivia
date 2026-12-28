@@ -3,7 +3,7 @@
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-const TRIVIA_TOKENS = ['nova', 'volt', 'luna', 'pixel', 'cometa', 'prisma', 'orbit', 'glitch'];
+const TRIVIA_TOKENS = ['botita', 'baston', 'santa', 'reno', 'arbol', 'regalo', 'copo', 'campana', 'estrella', 'muñeco', 'duende', 'trineo', 'corona', 'vela', 'esfera', 'cascanueces', 'nova', 'volt', 'luna', 'pixel', 'cometa', 'prisma', 'orbit', 'glitch'];
 const TRIVIA_CATEGORIES = ['Historia', 'Química', 'Matemáticas', 'Español', 'Música', 'Películas', 'Geografía', 'Ingenio', 'Deportes', '+18'];
 const TRIVIA_LEVELS = ['Fácil', 'Medio', 'Difícil'];
 
@@ -113,7 +113,7 @@ function triviaWithRoom(string $code, int $mode, callable $operation)
 
 Route::post('/salas', static function (Request $request) {
     $data = $request->validate([
-        'capacity' => 'required|integer|between:2,8',
+        'capacity' => 'required|integer|between:2,10',
         'participation' => 'sometimes|required|in:classic,captain',
         'practice' => 'sometimes|required|in:maze,runner',
         'runnerMode' => 'sometimes|required|in:race,rift',

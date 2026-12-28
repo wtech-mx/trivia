@@ -17,3 +17,15 @@
 .laboratorio-game{margin-top:22px;padding-top:16px;border-top:1px solid #493763}
 .laboratorio-game h3{margin:0;font-size:clamp(18px,3vw,25px)}
 .laboratorio-picker[hidden],.laboratorio-game[hidden]{display:none}
+
+.mystery-lab-controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:14px 0}
+.mystery-lab-controls label{display:grid;gap:5px;font-weight:700}
+.mystery-lab-controls select{min-height:42px;padding:8px 12px;border:1px solid #8563af;border-radius:10px;background:#21182f;color:var(--ink)}
+.mystery-lab-card{display:flex;align-items:center;gap:20px;padding:18px;margin:12px 0 25px;border:1px solid #ffd88d;border-radius:17px;background:radial-gradient(ellipse at left,#49351c,#1c1528 70%);color:#ffd88d;min-height:130px}
+.mystery-lab-card>div:last-child{min-width:0}
+.mystery-lab-card span{display:block;font:700 11px var(--mono);letter-spacing:.12em}
+.mystery-lab-card strong{display:block;font-size:clamp(25px,5vw,48px);line-height:1.05;margin:4px 0}
+.mystery-lab-card p{margin:0;font-size:18px}
+.mystery-lab-gift{display:grid;place-items:center;flex:none;width:94px;height:94px;border:2px solid #ffd88d;border-radius:22%;background:linear-gradient(145deg,#ffdf72,#c84754);font-size:58px;box-shadow:0 8px 0 #71312f,0 0 28px #ffe27c}
+.mystery-lab-card.is-opening .mystery-lab-gift{animation:lab-gift-open 1.05s cubic-bezier(.18,.8,.28,1) both}
+@keyframes lab-gift-open{0%{transform:scale(.35) rotate(-12deg);opacity:.2}30%{transform:scale(1.08) rotate(4deg);opacity:1}68%{transform:scale(1);opacity:1}100%{transform:scale(1.18) rotate(8deg);box-shadow:0 0 52px #fff2a8;opacity:1}}

@@ -8,12 +8,12 @@ function backgroundScene(room) {
   if (['duel_instructions','duel_ready','duel'].includes(game.phase)) return { track: 'minijuegos.mp3', volume: .3 };
   if (game.clue && game.clue.type !== 'image') return null;
   if (['moving', 'reverting', 'result_move'].includes(game.phase)) {
-    return { track: 'tablero-arcade', volume: .24 };
+    return { track: 'santa-christmas-background.mp3', volume: .24 };
   }
   const quiet = ['countdown', 'attention', 'question', 'steal', 'steal_ready', 'steal_answer'].includes(game.phase)
     || game.clue?.type === 'image';
-  return quiet ? { track: 'pixel-peeker-polka.mp3', volume: .10 }
-    : { track: 'tirada', volume: .26 };
+  return quiet ? { track: 'santa-christmas-background.mp3', volume: .10 }
+    : { track: 'santa-christmas-background.mp3', volume: .20 };
 }
 
 const background = (() => {

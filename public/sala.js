@@ -1,9 +1,14 @@
 'use strict';
 
-const pieces = [
+const christmasPieces = [
+  ['botita', 'Botita', '🥾'], ['baston', 'Bastón', '🍭'], ['santa', 'Santa', '🎅'], ['reno', 'Reno', '🦌'],
+  ['arbol', 'Árbol', '🎄'], ['regalo', 'Regalo', '🎁'], ['copo', 'Copo', '❄'], ['campana', 'Campana', '🔔'], ['estrella', 'Estrella', '⭐'], ['muñeco', 'Muñeco', '⛄'], ['duende', 'Duende', '🧝'], ['trineo', 'Trineo', '🛷'], ['corona', 'Corona', '👑'], ['vela', 'Vela', '🕯'], ['esfera', 'Esfera', '🔴'], ['cascanueces', 'Cascanueces', '♞'],
+];
+const classicPieces = [
   ['nova', 'Nova', '✷'], ['volt', 'Volt', 'ϟ'], ['luna', 'Luna', '☾'], ['pixel', 'Pixel', '▦'],
   ['cometa', 'Cometa', '↟'], ['prisma', 'Prisma', '◇'], ['orbit', 'Órbita', '⊚'], ['glitch', 'Glitch', '≋'],
 ];
+const pieces = new Date().getMonth() === 11 ? christmasPieces : classicPieces;
 
 const el = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);

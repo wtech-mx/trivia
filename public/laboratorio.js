@@ -1,3 +1,9 @@
+const mysteryLabData={pista:['Una ayuda','En tu próxima pregunta se elimina una opción incorrecta.'],reloj:['Tiempo de presión','Tu próxima pregunta tendrá solo 5 segundos.'],avance:['Avanza una casilla','El efecto se calcula desde tu casilla anterior.'],retroceso:['Retrocede una casilla','El efecto se calcula desde tu casilla anterior.'],cambio:['Intercambio','Cambias tu lugar con el equipo que va adelante.']};
+const mysteryLabButton=document.getElementById('lab-mystery-preview');
+const mysteryLabCard=document.getElementById('lab-mystery-preview-card');
+const mysteryLabSelect=document.getElementById('lab-mystery-effect');
+function previewMystery(){const effect=mysteryLabSelect.value;const data=mysteryLabData[effect];const result=document.querySelector('.mystery-lab-result');mysteryLabCard.dataset.effect=effect;mysteryLabCard.classList.remove('is-opening','is-revealed');result.hidden=true;mysteryLabButton.disabled=true;void mysteryLabCard.offsetWidth;mysteryLabCard.classList.add('is-opening');setTimeout(()=>{document.getElementById('lab-mystery-name').textContent=data[0];document.getElementById('lab-mystery-detail').textContent=data[1];result.hidden=false;mysteryLabCard.classList.add('is-revealed');mysteryLabButton.disabled=false;},1050);}
+mysteryLabButton?.addEventListener('click',previewMystery);
 'use strict';
 
 const start = document.getElementById('lab-start');

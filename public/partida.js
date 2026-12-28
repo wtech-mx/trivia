@@ -93,6 +93,9 @@ for (const control of gameSoundControls) {
 let visibleBoardLayout;
 
 function makeBoard(game) {
+  const christmasMap = new Date().getMonth() === 11;
+  el('game-map').classList.toggle('christmas-map', christmasMap);
+  const christmasColors = ['#d94b62','#2da875','#f1c75b','#f5f0df','#c94b4b','#56b9d1','#e58bb8','#9a75d5'];
   const board = el('game-board');
   const layout = triviaBoardLayout(game.board.length, game.layoutSeed ?? null);
   visibleBoardLayout = layout;
@@ -112,7 +115,7 @@ function makeBoard(game) {
     tile.style.zIndex = Math.round(y);
     const goal = index === game.board.length - 1;
     tile.classList.toggle('goal', goal);
-    tile.style.setProperty('--tile', goal ? '#d5ff71' : category === 'Duelo' ? '#ffb171' : categoryColors[category]);
+    tile.style.setProperty('--tile', goal ? '#d5ff71' : category === 'Duelo' ? '#ffb171' : christmasMap ? christmasColors[index % christmasColors.length] : categoryColors[category]);
     const description = category === '?' ? 'Incógnita' : category;
     tile.title = index === 0 ? 'Salida' : goal ? `Meta · ${description}` : `Casilla ${index} · ${description}`;
     const face = document.createElement('span');
