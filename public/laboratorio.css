@@ -28,4 +28,8 @@
 .mystery-lab-card p{margin:0;font-size:18px}
 .mystery-lab-gift{display:grid;place-items:center;flex:none;width:94px;height:94px;border:2px solid #ffd88d;border-radius:22%;background:linear-gradient(145deg,#ffdf72,#c84754);font-size:58px;box-shadow:0 8px 0 #71312f,0 0 28px #ffe27c}
 .mystery-lab-card.is-opening .mystery-lab-gift{animation:lab-gift-open 1.05s cubic-bezier(.18,.8,.28,1) both}
-@keyframes lab-gift-open{0%{transform:scale(.35) rotate(-12deg);opacity:.2}30%{transform:scale(1.08) rotate(4deg);opacity:1}68%{transform:scale(1);opacity:1}100%{transform:scale(1.18) rotate(8deg);box-shadow:0 0 52px #fff2a8;opacity:1}}
+@keyframes lab-gift-open{0%{transform:scale(.35) rotate(-12deg);opacity:.2}30%{transform:scale(1.08) rotate(4deg);opacity:1}68%{transform:scale(1);opacity:1}88%{transform:scale(1.25) rotate(8deg);opacity:1;box-shadow:0 0 70px #fff2a8}100%{transform:scale(1.75) rotate(15deg);opacity:0;box-shadow:0 0 120px #fff2a8}}
+
+.mystery-lab-result{animation:lab-result-in .5s ease-out both}
+.mystery-lab-card.is-revealed{border-color:var(--effect,#ffd88d);box-shadow:0 0 32px #ffd88d66}
+@keyframes lab-result-in{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
